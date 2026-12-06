@@ -10,11 +10,31 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-<!-- Firebase SDK (versão modular via CDN) -->
+<!-- Firebase SDK e Configuração -->
 <script type="module">
-  // Este bloco será ativado no PASSO 2 (integração Firebase)
-  // Por enquanto, o app roda 100% local.
-  window.FIREBASE_READY = false;
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDqnH0nW_PbIxQ8JeX7FZQtRf0pYZGBWDI",
+    authDomain: "meumercado-pro.firebaseapp.com",
+    projectId: "meumercado-pro",
+    storageBucket: "meumercado-pro.firebasestorage.app",
+    messagingSenderId: "114670799737",
+    appId: "1:114670799737:web:b03ce92230e8ad1e3cfda8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Torna o Firebase visível para o resto do código
+  window.fbAuth = auth;
+  window.fbDb = db;
+  window.fbSignIn = signInWithEmailAndPassword;
+  window.fbCreateUser = createUserWithEmailAndPassword;
+  window.fbOnAuth = onAuthStateChanged;
 </script>
 
 <style>
@@ -632,6 +652,54 @@ tbody tr:hover { background: var(--card-2); }
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+// ==========================================
+// LÓGICA DE LOGIN (Firebase)
+// ==========================================
+setTimeout(() => {
+  const loginScreen = document.getElementById('loginScreen');
+  const btnLogin = document.getElementById('btnLogin');
+  const btnRegister = document.getElementById('btnRegister');
+  const loginEmail = document.getElementById('loginEmail');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginError = document.getElementById('loginError');
+
+  if (!loginScreen) return;
+
+  function showError(msg) { loginError.textContent = msg; loginError.style.display = 'block'; }
+
+  window.fbOnAuth(window.fbAuth, (user) => {
+    if (user) {
+      loginScreen.style.display = 'none'; // Esconde a tela de login e mostra o app
+      console.log("Logado como:", user.email);
+    } else {
+      loginScreen.style.display = 'flex'; // Mostra a tela de login
+    }
+  });
+
+  btnLogin.addEventListener('click', () => {
+    const email = loginEmail.value.trim();
+    const pass = loginPassword.value;
+    if (!email || !pass) return showError('Preencha todos os campos.');
+    btnLogin.textContent = 'Entrando...';
+    window.fbSignIn(window.fbAuth, email, pass)
+      .then(() => { btnLogin.textContent = 'Entrar'; loginError.style.display = 'none'; })
+      .catch(() => { btnLogin.textContent = 'Entrar'; showError('E-mail ou senha incorretos.'); });
+  });
+
+  btnRegister.addEventListener('click', () => {
+    const email = loginEmail.value.trim();
+    const pass = loginPassword.value;
+    if (!email || !pass) return showError('Preencha todos os campos.');
+    if (pass.length < 6) return showError('A senha deve ter no mínimo 6 caracteres.');
+    btnRegister.textContent = 'Criando...';
+    window.fbCreateUser(window.fbAuth, email, pass)
+      .then(() => { btnRegister.textContent = 'Criar nova conta'; loginError.style.display = 'none'; })
+      .catch((err) => { btnRegister.textContent = 'Criar nova conta'; showError(err.code === 'auth/email-already-in-use' ? 'E-mail já em uso.' : 'Erro ao criar conta.'); });
+  });
+}, 500);
+// ==========================================
+
+const App = (() => {
 const App = (() => {
   const DataLayer = {
     key: 'mercado_pro_v3',
@@ -859,5 +927,25 @@ const App = (() => {
 
 document.addEventListener('DOMContentLoaded', () => App.init());
 </script>
+<!-- TELA DE LOGIN (Firebase) -->
+<div id="loginScreen" style="position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: var(--card); padding: 30px; border-radius: var(--radius); border: 1px solid var(--border); width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow);">
+    <div class="logo-box" style="margin: 0 auto 20px; width: 60px; height: 60px; font-size: 26px;"><i class="fas fa-shopping-cart"></i></div>
+    <h2 style="margin-bottom: 8px;">Mercado Pro</h2>
+    <p style="color: var(--text-2); font-size: 13px; margin-bottom: 24px;">Acesse sua conta para sincronizar suas listas</p>
+    
+    <div class="form-group" style="margin-bottom: 12px;">
+      <input type="email" id="loginEmail" placeholder="E-mail" style="width: 100%; padding: 12px;">
+    </div>
+    <div class="form-group" style="margin-bottom: 20px;">
+      <input type="password" id="loginPassword" placeholder="Senha (mínimo 6 dígitos)" style="width: 100%; padding: 12px;">
+    </div>
+    
+    <button id="btnLogin" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 12px;">Entrar</button>
+    <button id="btnRegister" class="btn btn-ghost" style="width: 100%; justify-content: center;">Criar nova conta</button>
+    
+    <div id="loginError" style="color: var(--red); font-size: 12px; margin-top: 12px; display: none;"></div>
+  </div>
+</div>
 </body>
 </html>
