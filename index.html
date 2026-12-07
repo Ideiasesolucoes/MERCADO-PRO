@@ -2,8 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Mercado Pro - Compras Inteligentes</title>
+<meta name="description" content="Mercado Pro - Compras Inteligentes. Gerencie suas listas de compras com sincronização em nuvem.">
+<meta name="theme-color" content="#080b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mercado Pro">
+<meta name="application-name" content="Mercado Pro">
+<link rel="manifest" id="pwaManifest">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8eff'/%3E%3Cstop offset='1' stop-color='%2310d9a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8eff'/%3E%3Cstop offset='1' stop-color='%2310d9a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -17,7 +27,7 @@
 
   const firebaseConfig = {
     apiKey: "AIzaSyDqnH0nW_PbIxQ8JeX7FZQtRf0pYZGBWDI",
-    authDomain: "meumercado-pro.firebaseapp.com",
+    authDomain: window.location.hostname,
     projectId: "meumercado-pro",
     storageBucket: "meumercado-pro.firebasestorage.app",
     messagingSenderId: "114670799737",
@@ -60,14 +70,14 @@
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
-body { font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.3s, color 0.3s; font-size: 15px; line-height: 1.5; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.3s, color 0.3s; font-size: 15px; line-height: 1.5; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
 body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(circle at 0% 0%, rgba(79,142,255,0.12), transparent 35%), radial-gradient(circle at 100% 100%, rgba(16,217,160,0.08), transparent 40%); pointer-events: none; z-index: 0; }
 #loader { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 9999; flex-direction: column; transition: opacity 0.4s; }
 #loader.hide { opacity: 0; pointer-events: none; }
 .logo-loader { width: 78px; height: 78px; border-radius: 22px; background: linear-gradient(135deg, var(--accent), var(--green)); display: flex; align-items: center; justify-content: center; font-size: 34px; color: white; box-shadow: 0 0 60px var(--accent-glow); animation: pulse 1.4s ease-in-out infinite; position: relative; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 .loader-text { margin-top: 26px; color: var(--text-2); letter-spacing: 5px; font-size: 11px; font-weight: 700; }
-.sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-w); background: var(--bg-2); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+.sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-w); background: var(--bg-2); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); padding-top: env(safe-area-inset-top); }
 .sidebar-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
 .logo-box { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, var(--accent), var(--green)); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; box-shadow: 0 4px 20px var(--accent-glow); flex-shrink: 0; }
 .logo-text { font-weight: 800; font-size: 15px; letter-spacing: 0.5px; }
@@ -88,7 +98,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .user-email { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .main { margin-left: var(--sidebar-w); min-height: 100vh; position: relative; z-index: 1; }
-.topbar { padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(13,18,32,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.topbar { padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(13,18,32,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; padding-top: max(16px, env(safe-area-inset-top)); }
 [data-theme="light"] .topbar { background: rgba(255,255,255,0.9); }
 .topbar-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
 .topbar-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
@@ -328,7 +338,7 @@ tbody tr:hover { background: var(--card-2); }
   .stat-value { font-size: 20px; }
   .chart-grid { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
-  .mobile-menu { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-2); border-top: 1px solid var(--border); padding: 8px 4px 10px; z-index: 90; justify-content: space-around; align-items: center; min-height: 68px; }
+  .mobile-menu { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-2); border-top: 1px solid var(--border); padding: 8px 4px 10px; z-index: 90; justify-content: space-around; align-items: center; min-height: 68px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
   .mobile-menu-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 10px; cursor: pointer; color: var(--text-2); font-size: 9.5px; font-weight: 600; flex: 1; background: none; border: none; font-family: var(--font); }
   .mobile-menu-item.active { color: var(--accent); }
   .mobile-menu-add { width: 58px; height: 58px; min-width: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--green)); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 24px var(--accent-glow); margin-top: -28px; border: 4px solid var(--bg-2); flex: 0 0 auto; }
@@ -737,6 +747,8 @@ const App = (() => {
     const btn = document.getElementById('themeBtn');
     if (btn) btn.innerHTML = state.settings.theme==='dark'?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>';
     const sw = document.getElementById('themeSwitch'); if (sw) sw.classList.toggle('on', state.settings.theme==='dark');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', state.settings.theme==='dark'?'#080b14':'#f0f4fb');
   }
   function toggleTheme() { state.settings.theme = state.settings.theme==='dark'?'light':'dark'; applyTheme(); saveState(); if (currentPage==='charts') renderCharts(); }
 
@@ -874,8 +886,6 @@ function toggleExpand(id, ev) {
 function startInlineEdit(id) { 
   editingInlineId = id; 
   expandedProductId = id; 
-  // CORREÇÃO: Se o usuário clicar no lápis dentro da tabela "Todos os Produtos", 
-  // o app navega para a "Minha Lista" (onde a edição inline funciona) e abre o produto.
   if (currentPage !== 'mylist') {
     state.activeListId = state.products.find(x=>x.id===id)?.listId || state.activeListId;
     navigate('mylist');
@@ -1424,159 +1434,144 @@ function shareWhatsapp() {
   const txt = encodeURIComponent(buildListText(l.id));
   window.open('https://wa.me/?text='+txt, '_blank');
 }
-  // ✅ CORRIGIDO: Compartilhar por e-mail
-  async function shareEmail() {
-    const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning');
-    const subject = 'Lista - ' + getListLabel(l);
-    const body = buildListText(l.id);
-
-    // 1) Tenta abrir o menu nativo de compartilhamento (Android/iOS)
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: subject,
-          text: body
-        });
-        toast('Compartilhado!', 'success');
-        return;
-      } catch (err) {
-        if (err.name === 'AbortError') return; // usuário cancelou
-        console.warn('navigator.share falhou, tentando fallback:', err);
-      }
-    }
-
-    // 2) Fallback: Abre o Gmail Web forçando a conta 0 (pessoal) e em aba cheia
-    const subjectEnc = encodeURIComponent(subject);
-    const bodyEnc = encodeURIComponent(body);
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&su=${subjectEnc}&body=${bodyEnc}`;
-    
-    window.open(gmailUrl, '_blank');
-    toast('Abrindo Gmail...', 'success');
-  }
-
-  // ✅ CORRIGIDO: Contato do desenvolvedor
-  async function openGmailCompose(to, subject, body) {
-    const toVal = to || '';
-    const suVal = subject || '';
-    const bodyVal = body || '';
-
-    // 1) Tenta abrir o menu nativo de compartilhamento
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: suVal || 'Mercado Pro',
-          text: bodyVal || '',
-          url: toVal ? `mailto:${toVal}` : undefined
-        });
-        toast('Compartilhado!', 'success');
-        return;
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-        console.warn('navigator.share falhou, tentando fallback:', err);
-      }
-    }
-
-    // 2) Fallback: Abre o Gmail Web forçando a conta 0
-    const toEnc = encodeURIComponent(toVal);
-    const suEnc = encodeURIComponent(suVal);
-    const bodyEnc = encodeURIComponent(bodyVal);
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&to=${toEnc}&su=${suEnc}&body=${bodyEnc}`;
-    
-    window.open(gmailUrl, '_blank');
-    toast('Abrindo Gmail...', 'success');
-  }
-
-  function exportReport(fmt) {
-    const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning');
-    const products = getActiveProducts();
-    const t = calcTotals(products);
-    const rows = products.map(p => {
-      const cat = getCategory(p.categoryId), mk = getMarket(p.marketId);
-      return [p.name, cat.name, mk.name, p.quantity, p.unit||'un', p.unitPrice.toFixed(2), (p.unitPrice*p.quantity).toFixed(2), p.bought?'Sim':'Não', formatDateShort(p.createdAt)];
-    });
-    const headers = ['Produto','Categoria','Mercado','Qtd','Unidade','Preço Unit.','Total','Comprado','Data'];
-    const fileName = `mercado_pro_${l.year}_${String(l.month+1).padStart(2,'0')}_${l.name.replace(/\s+/g,'_')}`;
-
-    if (fmt==='csv') {
-      const csv = [headers.join(';')].concat(rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';'))).join('\n');
-      const blob = new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName+'.csv'; a.click();
-      toast('CSV exportado','success');
-    } else if (fmt==='xlsx') {
-      try {
-        const wb = XLSX.utils.book_new();
-        const wsData = [headers].concat(rows);
-        wsData.push([]); wsData.push(['','','','','','Total Geral', t.totalCents/100]); wsData.push(['','','','','','Comprado', t.boughtCents/100]); wsData.push(['','','','','','Pendente', t.pendingCents/100]);
-        const ws = XLSX.utils.aoa_to_sheet(wsData);
-        XLSX.utils.book_append_sheet(wb, ws, 'Lista');
-        XLSX.writeFile(wb, fileName+'.xlsx');
-        toast('Excel exportado','success');
-      } catch(e) { toast('Erro ao exportar Excel','error'); }
-    } else if (fmt==='pdf') {
-      try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ unit:'mm', format:'a4' });
-        doc.setFontSize(16); doc.setTextColor(79,142,255);
-        doc.text('Mercado Pro', 14, 18);
-        doc.setFontSize(10); doc.setTextColor(120,120,120);
-        doc.text(getListLabel(l), 14, 24);
-        doc.text('Gerado em: '+new Date().toLocaleString('pt-BR'), 14, 29);
-        doc.autoTable({
-          startY: 35,
-          head: [headers],
-          body: rows,
-          theme: 'striped',
-          headStyles: { fillColor: [79,142,255], textColor: 255, fontSize: 8 },
-          bodyStyles: { fontSize: 7.5 },
-          alternateRowStyles: { fillColor: [245,248,255] }
-        });
-        const finalY = doc.lastAutoTable.finalY + 8;
-        doc.setFontSize(11); doc.setTextColor(16,217,160);
-        doc.text(`Total: R$ ${(t.totalCents/100).toFixed(2)}  |  Comprado: R$ ${(t.boughtCents/100).toFixed(2)}  |  Pendente: R$ ${(t.pendingCents/100).toFixed(2)}`, 14, finalY);
-        doc.save(fileName+'.pdf');
-        toast('PDF exportado','success');
-      } catch(e) { console.error(e); toast('Erro ao gerar PDF','error'); }
+async function shareEmail() {
+  const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning');
+  const subject = 'Lista - ' + getListLabel(l);
+  const body = buildListText(l.id);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: subject, text: body });
+      toast('Compartilhado!', 'success');
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      console.warn('navigator.share falhou, tentando fallback:', err);
     }
   }
-  function renderCharts() {
-    if (!window.Chart) return;
-    const gridEl = document.getElementById('chartsGrid'); const emptyEl = document.getElementById('chartsEmpty');
-    const filterId = document.getElementById('chartListFilter')?.value||'';
-    const statusF = document.getElementById('chartStatusFilter')?.value||'all';
-    const listId = filterId || state.activeListId;
-    let products = getListProducts(listId);
-    if (statusF==='bought') products = products.filter(p=>p.bought);
-    else if (statusF==='pending') products = products.filter(p=>!p.bought);
-    if (!products.length) { if(gridEl) gridEl.classList.add('hidden'); if(emptyEl) emptyEl.classList.remove('hidden'); return; }
-    if(gridEl) gridEl.classList.remove('hidden'); if(emptyEl) emptyEl.classList.add('hidden');
-
-    const t = calcTotals(products);
-    const isDark = state.settings.theme==='dark';
-    const gridColor = isDark?'rgba(35,45,71,0.5)':'rgba(220,228,240,0.7)';
-    const txtColor = isDark?'#8b95b0':'#5a6b87';
-    const fontFamily = 'Inter, sans-serif';
-    ['chart1','chart2','chart3','chart4'].forEach(k=>{ if(charts[k]) charts[k].destroy(); });
-
-    const ch1 = document.getElementById('chart1');
-    if (ch1) charts.chart1 = new Chart(ch1, { type:'doughnut', data:{ labels:['Comprados','Pendentes'], datasets:[{ data:[t.qtdComprado,t.qtdPendente], backgroundColor:['#10d9a0','#f7a01e'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:txtColor, font:{ family:fontFamily, size:12 } } } }, cutout:'62%' } });
-
-    const byCat = {}; products.forEach(p=>{ const c=getCategory(p.categoryId); byCat[c.name]=(byCat[c.name]||0)+toCents(p.unitPrice)*(Number(p.quantity)||0); });
-    const catLabels = Object.keys(byCat), catData = catLabels.map(k=>byCat[k]/100);
-    const palette = ['#4f8eff','#10d9a0','#f7a01e','#9b6bff','#22d3ee','#ff5470','#3b82f6','#06b885'];
-    const ch2 = document.getElementById('chart2');
-    if (ch2) charts.chart2 = new Chart(ch2, { type:'bar', data:{ labels:catLabels, datasets:[{ label:'R$', data:catData, backgroundColor:catLabels.map((_,i)=>palette[i%palette.length]), borderRadius:8 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ ticks:{ color:txtColor, callback:v=>'R$ '+v.toFixed(0) }, grid:{ color:gridColor } }, x:{ ticks:{ color:txtColor }, grid:{ display:false } } } } });
-
-    const byMk = {}; products.forEach(p=>{ const m=getMarket(p.marketId); byMk[m.name]=(byMk[m.name]||0)+toCents(p.unitPrice)*(Number(p.quantity)||0); });
-    const mkLabels = Object.keys(byMk), mkData = mkLabels.map(k=>byMk[k]/100);
-    const ch3 = document.getElementById('chart3');
-    if (ch3) charts.chart3 = new Chart(ch3, { type:'pie', data:{ labels:mkLabels, datasets:[{ data:mkData, backgroundColor:palette, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:txtColor, font:{ family:fontFamily, size:11 } } } } } });
-
-    const byMonth = {};
-    state.lists.forEach(l=>{ const t2=calcTotals(getListProducts(l.id)); const k=`${l.year}-${String(l.month+1).padStart(2,'0')}`; byMonth[k]=(byMonth[k]||0)+t2.totalCents/100; });
-    const mKeys = Object.keys(byMonth).sort();
-    const ch4 = document.getElementById('chart4');
-    if (ch4) charts.chart4 = new Chart(ch4, { type:'line', data:{ labels:mKeys, datasets:[{ label:'Total mensal', data:mKeys.map(k=>byMonth[k]), borderColor:'#4f8eff', backgroundColor:'rgba(79,142,255,0.15)', tension:0.4, fill:true, pointBackgroundColor:'#10d9a0', pointRadius:5 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ ticks:{ color:txtColor, callback:v=>'R$ '+v.toFixed(0) }, grid:{ color:gridColor } }, x:{ ticks:{ color:txtColor }, grid:{ display:false } } } } });
+  const subjectEnc = encodeURIComponent(subject);
+  const bodyEnc = encodeURIComponent(body);
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&su=${subjectEnc}&body=${bodyEnc}`;
+  window.open(gmailUrl, '_blank');
+  toast('Abrindo Gmail...', 'success');
+}
+async function openGmailCompose(to, subject, body) {
+  const toVal = to || '';
+  const suVal = subject || '';
+  const bodyVal = body || '';
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: suVal || 'Mercado Pro',
+        text: bodyVal || '',
+        url: toVal ? `mailto:${toVal}` : undefined
+      });
+      toast('Compartilhado!', 'success');
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      console.warn('navigator.share falhou, tentando fallback:', err);
+    }
   }
+  const toEnc = encodeURIComponent(toVal);
+  const suEnc = encodeURIComponent(suVal);
+  const bodyEnc = encodeURIComponent(bodyVal);
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&to=${toEnc}&su=${suEnc}&body=${bodyEnc}`;
+  window.open(gmailUrl, '_blank');
+  toast('Abrindo Gmail...', 'success');
+}
+
+function exportReport(fmt) {
+  const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning');
+  const products = getActiveProducts();
+  const t = calcTotals(products);
+  const rows = products.map(p => {
+    const cat = getCategory(p.categoryId), mk = getMarket(p.marketId);
+    return [p.name, cat.name, mk.name, p.quantity, p.unit||'un', p.unitPrice.toFixed(2), (p.unitPrice*p.quantity).toFixed(2), p.bought?'Sim':'Não', formatDateShort(p.createdAt)];
+  });
+  const headers = ['Produto','Categoria','Mercado','Qtd','Unidade','Preço Unit.','Total','Comprado','Data'];
+  const fileName = `mercado_pro_${l.year}_${String(l.month+1).padStart(2,'0')}_${l.name.replace(/\s+/g,'_')}`;
+
+  if (fmt==='csv') {
+    const csv = [headers.join(';')].concat(rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';'))).join('\n');
+    const blob = new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8;' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName+'.csv'; a.click();
+    toast('CSV exportado','success');
+  } else if (fmt==='xlsx') {
+    try {
+      const wb = XLSX.utils.book_new();
+      const wsData = [headers].concat(rows);
+      wsData.push([]); wsData.push(['','','','','','Total Geral', t.totalCents/100]); wsData.push(['','','','','','Comprado', t.boughtCents/100]); wsData.push(['','','','','','Pendente', t.pendingCents/100]);
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+      XLSX.utils.book_append_sheet(wb, ws, 'Lista');
+      XLSX.writeFile(wb, fileName+'.xlsx');
+      toast('Excel exportado','success');
+    } catch(e) { toast('Erro ao exportar Excel','error'); }
+  } else if (fmt==='pdf') {
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit:'mm', format:'a4' });
+      doc.setFontSize(16); doc.setTextColor(79,142,255);
+      doc.text('Mercado Pro', 14, 18);
+      doc.setFontSize(10); doc.setTextColor(120,120,120);
+      doc.text(getListLabel(l), 14, 24);
+      doc.text('Gerado em: '+new Date().toLocaleString('pt-BR'), 14, 29);
+      doc.autoTable({
+        startY: 35,
+        head: [headers],
+        body: rows,
+        theme: 'striped',
+        headStyles: { fillColor: [79,142,255], textColor: 255, fontSize: 8 },
+        bodyStyles: { fontSize: 7.5 },
+        alternateRowStyles: { fillColor: [245,248,255] }
+      });
+      const finalY = doc.lastAutoTable.finalY + 8;
+      doc.setFontSize(11); doc.setTextColor(16,217,160);
+      doc.text(`Total: R$ ${(t.totalCents/100).toFixed(2)}  |  Comprado: R$ ${(t.boughtCents/100).toFixed(2)}  |  Pendente: R$ ${(t.pendingCents/100).toFixed(2)}`, 14, finalY);
+      doc.save(fileName+'.pdf');
+      toast('PDF exportado','success');
+    } catch(e) { console.error(e); toast('Erro ao gerar PDF','error'); }
+  }
+}
+
+function renderCharts() {
+  if (!window.Chart) return;
+  const gridEl = document.getElementById('chartsGrid'); const emptyEl = document.getElementById('chartsEmpty');
+  const filterId = document.getElementById('chartListFilter')?.value||'';
+  const statusF = document.getElementById('chartStatusFilter')?.value||'all';
+  const listId = filterId || state.activeListId;
+  let products = getListProducts(listId);
+  if (statusF==='bought') products = products.filter(p=>p.bought);
+  else if (statusF==='pending') products = products.filter(p=>!p.bought);
+  if (!products.length) { if(gridEl) gridEl.classList.add('hidden'); if(emptyEl) emptyEl.classList.remove('hidden'); return; }
+  if(gridEl) gridEl.classList.remove('hidden'); if(emptyEl) emptyEl.classList.add('hidden');
+
+  const t = calcTotals(products);
+  const isDark = state.settings.theme==='dark';
+  const gridColor = isDark?'rgba(35,45,71,0.5)':'rgba(220,228,240,0.7)';
+  const txtColor = isDark?'#8b95b0':'#5a6b87';
+  const fontFamily = 'Inter, sans-serif';
+  ['chart1','chart2','chart3','chart4'].forEach(k=>{ if(charts[k]) charts[k].destroy(); });
+
+  const ch1 = document.getElementById('chart1');
+  if (ch1) charts.chart1 = new Chart(ch1, { type:'doughnut', data:{ labels:['Comprados','Pendentes'], datasets:[{ data:[t.qtdComprado,t.qtdPendente], backgroundColor:['#10d9a0','#f7a01e'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:txtColor, font:{ family:fontFamily, size:12 } } } }, cutout:'62%' } });
+
+  const byCat = {}; products.forEach(p=>{ const c=getCategory(p.categoryId); byCat[c.name]=(byCat[c.name]||0)+toCents(p.unitPrice)*(Number(p.quantity)||0); });
+  const catLabels = Object.keys(byCat), catData = catLabels.map(k=>byCat[k]/100);
+  const palette = ['#4f8eff','#10d9a0','#f7a01e','#9b6bff','#22d3ee','#ff5470','#3b82f6','#06b885'];
+  const ch2 = document.getElementById('chart2');
+  if (ch2) charts.chart2 = new Chart(ch2, { type:'bar', data:{ labels:catLabels, datasets:[{ label:'R$', data:catData, backgroundColor:catLabels.map((_,i)=>palette[i%palette.length]), borderRadius:8 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ ticks:{ color:txtColor, callback:v=>'R$ '+v.toFixed(0) }, grid:{ color:gridColor } }, x:{ ticks:{ color:txtColor }, grid:{ display:false } } } } });
+
+  const byMk = {}; products.forEach(p=>{ const m=getMarket(p.marketId); byMk[m.name]=(byMk[m.name]||0)+toCents(p.unitPrice)*(Number(p.quantity)||0); });
+  const mkLabels = Object.keys(byMk), mkData = mkLabels.map(k=>byMk[k]/100);
+  const ch3 = document.getElementById('chart3');
+  if (ch3) charts.chart3 = new Chart(ch3, { type:'pie', data:{ labels:mkLabels, datasets:[{ data:mkData, backgroundColor:palette, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:txtColor, font:{ family:fontFamily, size:11 } } } } } });
+
+  const byMonth = {};
+  state.lists.forEach(l=>{ const t2=calcTotals(getListProducts(l.id)); const k=`${l.year}-${String(l.month+1).padStart(2,'0')}`; byMonth[k]=(byMonth[k]||0)+t2.totalCents/100; });
+  const mKeys = Object.keys(byMonth).sort();
+  const ch4 = document.getElementById('chart4');
+  if (ch4) charts.chart4 = new Chart(ch4, { type:'line', data:{ labels:mKeys, datasets:[{ label:'Total mensal', data:mKeys.map(k=>byMonth[k]), borderColor:'#4f8eff', backgroundColor:'rgba(79,142,255,0.15)', tension:0.4, fill:true, pointBackgroundColor:'#10d9a0', pointRadius:5 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ ticks:{ color:txtColor, callback:v=>'R$ '+v.toFixed(0) }, grid:{ color:gridColor } }, x:{ ticks:{ color:txtColor }, grid:{ display:false } } } } });
+}
 
   return {
     navigate, toggleTheme, toggleSidebar, cardClick, selectActiveList, setActiveList,
@@ -1602,6 +1597,190 @@ document.addEventListener('DOMContentLoaded', () => {
   App._init();
   setTimeout(()=>{ document.getElementById('loader')?.classList.add('hide'); }, 1500);
 });
+</script>
+
+<!-- ============================================================
+     PWA: Instalação como Aplicativo (Manifest + Service Worker)
+     ============================================================ -->
+<script>
+(function() {
+  'use strict';
+
+  const ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8eff'/%3E%3Cstop offset='1' stop-color='%2310d9a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E";
+
+  // ---------- 1) MANIFEST via Blob ----------
+  try {
+    const manifest = {
+      name: "Mercado Pro - Compras Inteligentes",
+      short_name: "Mercado Pro",
+      description: "Gerencie suas listas de compras de forma inteligente.",
+      start_url: location.pathname + location.search,
+      scope: "./",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#080b14",
+      theme_color: "#080b14",
+      lang: "pt-BR",
+      dir: "ltr",
+      icons: [
+        { src: ICON_SVG, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+        { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "any" },
+        { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }
+      ],
+      categories: ["shopping", "productivity", "finance"],
+      shortcuts: [
+        {
+          name: "Minha Lista",
+          short_name: "Lista",
+          description: "Abrir lista ativa",
+          url: location.pathname + "#mylist",
+          icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }]
+        },
+        {
+          name: "Adicionar Produto",
+          short_name: "Adicionar",
+          description: "Adicionar novo produto",
+          url: location.pathname + "#add",
+          icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }]
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestURL = URL.createObjectURL(manifestBlob);
+    const link = document.getElementById("pwaManifest");
+    if (link) link.setAttribute("href", manifestURL);
+  } catch (e) { console.warn("[PWA] Falha ao gerar manifest:", e); }
+
+  // ---------- 2) SERVICE WORKER via Blob ----------
+  const swCode = `
+    const CACHE = 'mercado-pro-v4';
+    const ASSETS = ['./'];
+
+    self.addEventListener('install', (e) => {
+      self.skipWaiting();
+      e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).catch(() => {})));
+    });
+
+    self.addEventListener('activate', (e) => {
+      e.waitUntil(
+        caches.keys().then((keys) =>
+          Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+        ).then(() => self.clients.claim())
+      );
+    });
+
+    self.addEventListener('fetch', (e) => {
+      if (e.request.method !== 'GET') return;
+      
+      // NUNCA cachear chamadas do Firebase Auth ou Firestore (Evita travar login)
+      if (e.request.url.includes('googleapis.com') || e.request.url.includes('firebase')) {
+        return; 
+      }
+
+      e.respondWith(
+        caches.match(e.request).then((cached) => {
+          const network = fetch(e.request).then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              const clone = res.clone();
+              caches.open(CACHE).then((c) => c.put(e.request, clone));
+            }
+            return res;
+          }).catch(() => cached);
+          return cached || network;
+        })
+      );
+    });
+  `;
+
+  if ("serviceWorker" in navigator) {
+    try {
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swURL = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swURL, { scope: "./" })
+        .then(() => console.log("[PWA] Service Worker registrado ✅"))
+        .catch((err) => console.warn("[PWA] SW falhou:", err));
+    } catch (e) { console.warn("[PWA] Erro ao criar SW Blob:", e); }
+  }
+
+  // ---------- 3) BOTÃO "INSTALAR APP" ----------
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    mostrarBotaoInstalar();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    console.log("[PWA] App instalado!");
+    removerBotaoInstalar();
+    if (window.App && App.toast) App.toast("App instalado com sucesso!", "success");
+  });
+
+  function mostrarBotaoInstalar() {
+    if (document.getElementById("btnPWAInstall")) return;
+    const btn = document.createElement("button");
+    btn.id = "btnPWAInstall";
+    btn.innerHTML = '<i class="fas fa-download"></i> Instalar App';
+    btn.style.cssText =
+      "position:fixed;bottom:88px;right:16px;z-index:1500;" +
+      "padding:12px 18px;border-radius:14px;border:none;cursor:pointer;" +
+      "background:linear-gradient(135deg,#4f8eff,#10d9a0);color:#fff;" +
+      "font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;" +
+      "box-shadow:0 8px 28px rgba(79,142,255,0.5);font-family:inherit;" +
+      "animation:pwaPop 0.4s ease;";
+    btn.onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log("[PWA] Escolha:", outcome);
+      deferredPrompt = null;
+      removerBotaoInstalar();
+    };
+    document.body.appendChild(btn);
+
+    if (!document.getElementById("pwaPopStyle")) {
+      const st = document.createElement("style");
+      st.id = "pwaPopStyle";
+      st.textContent = "@keyframes pwaPop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}";
+      document.head.appendChild(st);
+    }
+  }
+
+  function removerBotaoInstalar() {
+    const b = document.getElementById("btnPWAInstall");
+    if (b) b.remove();
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (isIOS && !isStandalone) {
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        if (document.getElementById("btnPWAInstall")) return;
+        const btn = document.createElement("button");
+        btn.id = "btnPWAInstall";
+        btn.innerHTML = '<i class="fas fa-arrow-up-from-bracket"></i> Instalar App';
+        btn.style.cssText =
+          "position:fixed;bottom:88px;right:16px;z-index:1500;" +
+          "padding:12px 18px;border-radius:14px;border:none;cursor:pointer;" +
+          "background:linear-gradient(135deg,#4f8eff,#10d9a0);color:#fff;" +
+          "font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;" +
+          "box-shadow:0 8px 28px rgba(79,142,255,0.5);font-family:inherit;";
+        btn.onclick = () => {
+          alert(
+            "Para instalar no iPhone/iPad:\n\n" +
+            "1) Toque no botão Compartilhar (quadrado com seta ↑) na barra do Safari\n" +
+            "2) Role e toque em 'Adicionar à Tela de Início'\n" +
+            "3) Confirme tocando em 'Adicionar'\n\n" +
+            "Pronto! O Mercado Pro ficará na sua tela inicial."
+          );
+        };
+        document.body.appendChild(btn);
+      }, 2000);
+    });
+  }
+})();
 </script>
 </body>
 </html>
