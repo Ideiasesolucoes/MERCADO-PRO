@@ -758,7 +758,20 @@ const App = (() => {
   }
 
   function toggleExpand(id, ev) { if (ev) ev.stopPropagation(); expandedProductId = expandedProductId===id?null:id; if (editingInlineId && editingInlineId !== expandedProductId) editingInlineId = null; renderPage(currentPage); }
-  function startInlineEdit(id) { editingInlineId = id; expandedProductId = id; renderPage(currentPage); setTimeout(()=>{ const el = document.getElementById('ie_price'); if (el) setupMoneyInput(el); }, 50); }
+  function startInlineEdit(id) { 
+    editingInlineId = id; 
+    expandedProductId = id; 
+    const prod = state.products.find(p => p.id === id);
+    if (prod && prod.listId !== state.activeListId) {
+      state.activeListId = prod.listId;
+      saveState();
+      renderAll();
+      navigate('mylist');
+    } else {
+      renderPage(currentPage);
+    }
+    setTimeout(()=>{ const el = document.getElementById('ie_price'); if (el) setupMoneyInput(el); }, 50); 
+  }
   function cancelInlineEdit() { editingInlineId = null; renderPage(currentPage); }
 
   function saveInlineEdit(id) {
@@ -995,7 +1008,70 @@ const App = (() => {
     }, 100);
   }
 
-  function init() { loadState(); applyTheme(); renderAll(); initAuthUI(); document.querySelectorAll('.nav-item').forEach(item => { item.addEventListener('click', function(e) { const page = this.getAttribute('data-page'); if (page) { e.preventDefault(); navigate(page); } }); }); setInterval(()=>{ if (currentPage==='charts') renderCharts(); }, 60000); }
+  function init() { 
+    loadState(); 
+    applyTheme(); 
+    renderAll(); 
+    initAuthUI(); 
+    document.querySelectorAll('.nav-item').forEach(item => { item.addEventListener('click', function(e) { const page = this.getAttribute('data-page'); if (page) { e.preventDefault(); navigate(page); } }); }); 
+    setInterval(()=>{ if (currentPage==='charts') renderCharts(); }, 60000); 
+
+    // LÓGICA DE SWIPE (Gesto) para abrir/fechar o menu lateral no celular
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    document.addEventListener('touchstart', (e) => {
+      if (window.innerWidth > 768) return; // Só funciona no mobile
+      const sidebar = document.getElementById('sidebar');
+      const isOpen = sidebar.classList.contains('open');
+      
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isSwiping = false;
+
+      // Detecta se o toque começou na borda esquerda (até 30px) para abrir
+      if (!isOpen && touchStartX < 30) {
+        isSwiping = true;
+      }
+      // Detecta se o toque começou em qualquer lugar do menu aberto para fechar
+      if (isOpen) {
+        isSwiping = true;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!isSwiping || window.innerWidth > 768) return;
+      
+      const touchCurrentX = e.touches[0].clientX;
+      const touchCurrentY = e.touches[0].clientY;
+      const deltaX = touchCurrentX - touchStartX;
+      const deltaY = touchCurrentY - touchStartY;
+      const sidebar = document.getElementById('sidebar');
+      const isOpen = sidebar.classList.contains('open');
+
+      // Ignora se o movimento vertical for maior que o horizontal (para não travar a rolagem)
+      if (Math.abs(deltaY) > Math.abs(deltaX)) {
+        isSwiping = false;
+        return;
+      }
+
+      // Abrir menu (movimento para a direita a partir da borda esquerda)
+      if (!isOpen && deltaX > 50) {
+        sidebar.classList.add('open');
+        isSwiping = false;
+      }
+      // Fechar menu (movimento para a esquerda estando aberto)
+      else if (isOpen && deltaX < -50) {
+        sidebar.classList.remove('open');
+        isSwiping = false;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+      isSwiping = false;
+    }, { passive: true });
+  }
 
   return { navigate, toggleTheme, toggleSidebar, cardClick: (f)=>setFilter(f), selectActiveList, setActiveList: selectActiveList, setFilter, setNotifFilter, openAddProduct, saveProduct, toggleBought, duplicateProduct, deleteProduct, toggleExpand, startInlineEdit, cancelInlineEdit, saveInlineEdit, openNewList, createList, openEditList, saveListEdit, duplicateList, deleteList, copyDefaultListToMonth, openAddMarket, createMarket, openEditMarket, saveMarketEdit, deleteMarket, openAddCategory, createCategory, openEditCategory, saveCategoryEdit, deleteCategory, openBudgetEdit, saveBudget, renderMyList, renderProducts, renderCharts, renderNotifications, renderDefaultList, renderProductPriceChart, markRead, markAllRead, deleteNotification, clearNotifications, clearHistory, saveProfile, toggleSetting, logout, openExportModal, openExportSingleList, shareWhatsapp, shareEmail, openGmailCompose, exportReport, renderAll, renderDashboard, renderLists, renderMarkets, renderCategories, renderBudget, renderHistory, renderProfile, toast, closeModal, openModal, _init: init, _startRealtimeSync: startRealtimeSync, _stopRealtimeSync: stopRealtimeSync };
 })();
