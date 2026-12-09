@@ -374,7 +374,6 @@ tbody tr:hover { background: var(--card-2); }
     <div class="page active" id="page-dashboard">
       <div class="list-selector-bar"><label><i class="fas fa-list"></i> Lista Ativa</label><select id="dashListSelector" onchange="App.selectActiveList(this.value)"></select><button class="btn btn-ghost btn-sm" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar</button></div>
       
-      <!-- ATALHO PARA LISTA PADRÃO -->
       <div style="background: linear-gradient(135deg, rgba(16,217,160,0.1), rgba(79,142,255,0.1)); border: 1px solid rgba(16,217,160,0.3); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: transform 0.2s;" onclick="App.navigate('defaultlist')" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
         <div style="display:flex; align-items:center; gap:12px;">
           <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px var(--green-glow);"><i class="fas fa-star"></i></div>
@@ -590,7 +589,12 @@ const App = (() => {
     else if (state.lists.length && !state.lists.find(l=>l.id===state.activeListId)) state.activeListId = state.lists[0].id;
     if (data.history) state.history = data.history;
     if (data.notifications) state.notifications = data.notifications;
-    if (data.settings) state.settings = { ...state.settings, ...data.settings };
+    if (data.settings) {
+      const cloudEmail = data.settings.userEmail;
+      state.settings = { ...state.settings, ...data.settings };
+      if (!data.settings.userName) state.settings.userName = '';
+      if (!cloudEmail && currentUser?.email) state.settings.userEmail = currentUser.email;
+    }
     DataLayer.save(state); applyTheme(); renderAll(); if (currentPage === 'charts') renderCharts(); isApplyingRemote = false;
   }
 
@@ -947,7 +951,7 @@ const App = (() => {
     logHistory('settings', `Perfil atualizado`, 'fa-user'); saveState(); renderProfile(); toast('Perfil salvo','success');
   }
   function toggleSetting(key) { if (key==='notifications') { state.settings.notifications = !state.settings.notifications; document.getElementById('notifSwitch').classList.toggle('on', state.settings.notifications); } else if (key==='budgetAlerts') { state.settings.budgetAlerts = !state.settings.budgetAlerts; document.getElementById('budgetAlertSwitch').classList.toggle('on', state.settings.budgetAlerts); } saveState(); }
-  function logout() { if (!confirm('Sair da conta?')) return; try { stopRealtimeSync(); DataLayer.save(state); if (window.fbSignOut && window.fbAuth) { window.fbSignOut(window.fbAuth).catch(e => console.error('Erro signOut:', e)); } } catch(e) { console.error(e); } currentUser = null; localStorage.removeItem('mp_logged_in'); document.getElementById('loginScreen').style.display = 'flex'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide'); }
+  function logout() { if (!confirm('Sair da conta?')) return; try { stopRealtimeSync(); DataLayer.save(state); if (window.fbSignOut && window.fbAuth) { window.fbSignOut(window.fbAuth).catch(e => console.error('Erro signOut:', e)); } } catch(e) { console.error(e); } currentUser = null; state.settings.userName = ''; state.settings.userWhatsapp = ''; state.settings.userEmail = ''; localStorage.removeItem('mp_logged_in'); document.getElementById('loginScreen').style.display = 'flex'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide'); }
 
   function openExportModal() { const l = getActiveList(); openModal(`<div class="modal-header"><div class="modal-title">Exportar / Compartilhar</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><p style="font-size:12.5px;color:var(--text-2);margin-bottom:14px;">Lista: <strong>${escapeHtml(getListLabel(l))}</strong></p><div class="export-options"><div class="export-option" onclick="App.exportReport('pdf');App.closeModal()"><i class="fas fa-file-pdf" style="color:#ff5470;"></i><div class="lbl">PDF</div><div class="sub">Relatório</div></div><div class="export-option" onclick="App.exportReport('xlsx');App.closeModal()"><i class="fas fa-file-excel" style="color:#10d9a0;"></i><div class="lbl">Excel</div><div class="sub">Planilha</div></div><div class="export-option" onclick="App.exportReport('csv');App.closeModal()"><i class="fas fa-file-csv" style="color:#4f8eff;"></i><div class="lbl">CSV</div><div class="sub">Texto</div></div><div class="export-option" onclick="App.shareWhatsapp();App.closeModal()"><i class="fab fa-whatsapp" style="color:#25d366;"></i><div class="lbl">WhatsApp</div><div class="sub">Compartilhar</div></div><div class="export-option" onclick="App.shareEmail();App.closeModal()"><i class="fas fa-envelope" style="color:#9b6bff;"></i><div class="lbl">E-mail</div><div class="sub">Enviar</div></div></div></div>`); }
   function openExportSingleList(id) { const saved = state.activeListId; state.activeListId = id; openExportModal(); state.activeListId = saved; }
@@ -977,8 +981,10 @@ const App = (() => {
         window.fbOnAuth(window.fbAuth, async (user) => {
           if (user) {
             currentUser = user; localStorage.setItem('mp_logged_in', '1'); document.getElementById('loginScreen').style.display = 'none'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide');
-            loadState(); applyTheme(); renderAll(); await loadFromCloudOnce(); startRealtimeSync(); renderAll(); updateNotifBadge();
-            if (user.email && !state.settings.userEmail) { state.settings.userEmail = user.email; renderProfile(); }
+            state.settings.userName = ''; state.settings.userWhatsapp = '';
+            loadState(); applyTheme(); renderAll(); await loadFromCloudOnce(); 
+            if (user.email) { state.settings.userEmail = user.email; renderProfile(); }
+            startRealtimeSync(); renderAll(); updateNotifBadge();
           } else {
             currentUser = null; stopRealtimeSync(); const wasLoggedIn = localStorage.getItem('mp_logged_in');
             if (wasLoggedIn) { document.getElementById('loader').classList.add('hide'); } else { document.getElementById('loginScreen').style.display = 'flex'; document.getElementById('loader').classList.add('hide'); }
