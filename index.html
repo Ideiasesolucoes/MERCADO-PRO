@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mercado Pro">
 <link rel="manifest" id="pwaManifest">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b9eff'/%3E%3Cstop offset='1' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Cpath d='M120 160h260l-30 130c-4 18-20 30-38 30H170c-18 0-34-12-38-30l-20-110h-20c-8 0-15-7-15-15s7-15 15-15h40zM160 350c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27zm130 0c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27z' fill='white'/%3E%3C/svg%3E">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b9eff'/%3E%3Cstop offset='1' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Cpath d='M120 160h260l-30 130c-4 18-20 30-38 30H170c-18 0-34-12-38-30l-20-110h-20c-8 0-15-7-15-15s7-15 15-15h40zM160 350c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27zm130 0c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27z' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" type="image/png" href="icone.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -128,7 +128,6 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 
 /* ═══════════════════════════════════════════════════════════════
    MERCADO PRO · DESIGN PREMIUM DOS CARDS DE PRODUTO
-   Reestilização visual exclusiva — nenhuma lógica alterada
    ═══════════════════════════════════════════════════════════════ */
 
 .product-card {
@@ -562,7 +561,6 @@ tbody tr:hover { background: var(--card-2); }
 </style>
 </head>
 <body>
-
 <div id="loginScreen" style="position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px;">
   <div style="background: var(--card); padding: 30px; border-radius: var(--radius); border: 1px solid var(--border); width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow);">
     <div class="logo-box" style="margin: 0 auto 20px; width: 60px; height: 60px; font-size: 26px;"><i class="fas fa-shopping-cart"></i></div>
@@ -576,12 +574,10 @@ tbody tr:hover { background: var(--card-2); }
     <div id="loginError" style="color: var(--red); font-size: 12px; margin-top: 12px; display: none;"></div>
   </div>
 </div>
-
 <div id="loader">
   <div class="logo-loader"><i class="fas fa-shopping-cart"></i></div>
   <div class="loader-text">MERCADO PRO</div>
 </div>
-
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header"><div class="logo-box"><i class="fas fa-shopping-cart"></i></div><div><div class="logo-text">MERCADO PRO</div><div class="logo-sub">COMPRAS INTELIGENTES</div></div></div>
   <nav class="nav" id="nav">
@@ -601,13 +597,11 @@ tbody tr:hover { background: var(--card-2); }
   </nav>
   <div class="sidebar-footer"><div class="user-mini" onclick="App.navigate('settings')"><div class="avatar" id="userAvatarMini">U</div><div style="flex:1;min-width:0;"><div class="user-name" id="userNameMini">Usuário</div><div class="user-email" id="userEmailMini">usuario@email.com</div></div></div></div>
 </aside>
-
 <div class="main">
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:12px;"><button class="icon-btn mobile-toggle" onclick="App.toggleSidebar()"><i class="fas fa-bars"></i></button><div><div class="topbar-title" id="pageTitle">Início</div><div class="topbar-sub" id="pageSub">Visão geral das compras</div></div></div>
     <div class="topbar-actions"><button class="icon-btn" onclick="App.toggleTheme()" id="themeBtn"><i class="fas fa-moon"></i></button><button class="icon-btn" onclick="App.navigate('notifications')"><i class="fas fa-bell"></i><span class="dot" id="topDot" style="display:none;"></span></button><button class="icon-btn" onclick="App.logout()" title="Sair"><i class="fas fa-right-from-bracket"></i></button></div>
   </header>
-
   <div class="content">
     <div class="page active" id="page-dashboard">
       <div class="list-selector-bar"><label><i class="fas fa-list"></i> Lista Ativa</label><select id="dashListSelector" onchange="App.selectActiveList(this.value)"></select><button class="btn btn-ghost btn-sm" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar</button></div>
@@ -635,43 +629,36 @@ tbody tr:hover { background: var(--card-2); }
         <div class="progress-legend"><span><span class="legend-dot green"></span> <span id="progressBought">R$ 0,00 comprado</span></span><span><span class="legend-dot orange"></span> <span id="progressRemaining">R$ 0,00 restante</span></span></div>
       </div>
     </div>
-    
-    <div class="page" id="page-mylist">
+        <div class="page" id="page-mylist">
       <div class="section-header"><div><div class="section-title">Minha Lista</div><div class="section-sub" id="mylistLabel">—</div></div><div style="display:flex;gap:8px;"><button class="btn btn-ghost" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar</button><button class="btn btn-primary" onclick="App.openAddProduct()"><i class="fas fa-plus"></i> Adicionar</button></div></div>
       <div class="filters-bar"><div class="search-input"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Pesquisar produto..." oninput="App.renderMyList()"></div><select id="filterCategory" class="filter-select" onchange="App.renderMyList()"><option value="">Categorias</option></select><select id="filterMarket" class="filter-select" onchange="App.renderMyList()"><option value="">Mercados</option></select><select id="sortBy" class="filter-select" onchange="App.renderMyList()"><option value="name">Nome A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="qty-desc">Maior qtd</option><option value="recent">Recentes</option></select></div>
       <div class="filters-bar"><div class="filter-chip active" data-filter="all" onclick="App.setFilter('all')"><i class="fas fa-list"></i> Todos</div><div class="filter-chip" data-filter="comprado" onclick="App.setFilter('comprado')"><i class="fas fa-check"></i> Comprados</div><div class="filter-chip" data-filter="pendente" onclick="App.setFilter('pendente')"><i class="fas fa-clock"></i> Pendentes</div></div>
       <div class="product-list" id="mylistProducts"></div>
       <div id="mylistEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-inbox"></i></div><div class="empty-title">Nenhum produto encontrado</div><div class="empty-text">Ajuste os filtros ou adicione um produto.</div></div>
     </div>
-
     <div class="page" id="page-lists">
       <div class="section-header"><div><div class="section-title">Listas de Compras</div><div class="section-sub">Múltiplas listas por mês e ano</div></div><button class="btn btn-primary" onclick="App.openNewList()"><i class="fas fa-plus"></i> Nova Lista</button></div>
       <div id="listsHistory"></div>
     </div>
-
     <div class="page" id="page-defaultlist">
       <div class="section-header"><div><div class="section-title">Lista Padrão</div><div class="section-sub">Modelo permanente para todos os meses</div></div><div style="display:flex;gap:8px;"><button class="btn btn-success" onclick="App.copyDefaultListToMonth()"><i class="fas fa-copy"></i> Criar Lista do Mês</button><button class="btn btn-primary" onclick="App.openAddProduct(null, true)"><i class="fas fa-plus"></i> Adicionar</button></div></div>
       <div class="filters-bar"><div class="search-input"><i class="fas fa-search"></i><input type="text" id="searchDefault" placeholder="Pesquisar na lista padrão..." oninput="App.renderDefaultList()"></div><select id="filterCategoryDefault" class="filter-select" onchange="App.renderDefaultList()"><option value="">Categorias</option></select></div>
       <div class="product-list" id="defaultListProducts"></div>
       <div id="defaultListEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-star"></i></div><div class="empty-title">Sua Lista Padrão está vazia</div><div class="empty-text">Adicione os produtos que você compra todos os meses.</div><button class="btn btn-primary" onclick="App.openAddProduct(null, true)"><i class="fas fa-plus"></i> Adicionar produto padrão</button></div>
     </div>
-
     <div class="page" id="page-products">
       <div class="section-header"><div><div class="section-title">Todos os Produtos</div><div class="section-sub">Gerenciamento completo</div></div><button class="btn btn-primary" onclick="App.openAddProduct()"><i class="fas fa-plus"></i> Adicionar</button></div>
       <div class="filters-bar"><div class="search-input"><i class="fas fa-search"></i><input type="text" id="searchProducts" placeholder="Pesquisar..." oninput="App.renderProducts()"></div></div>
       <div class="table-container"><div class="table-scroll"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Mercado</th><th>Preço</th><th>Qtd</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody id="productsTable"></tbody></table></div><div id="productsEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-box-open"></i></div><div class="empty-title">Nenhum produto</div></div></div>
     </div>
-
     <div class="page" id="page-markets">
       <div class="section-header"><div><div class="section-title">Mercados</div><div class="section-sub">Supermercados e gastos</div></div><button class="btn btn-primary" onclick="App.openAddMarket()"><i class="fas fa-plus"></i> Novo</button></div>
       <div class="table-container"><div class="table-scroll"><table><thead><tr><th>Mercado</th><th>Produtos</th><th>Total Gasto</th><th>Ações</th></tr></thead><tbody id="marketsTable"></tbody></table></div></div>
     </div>
-
     <div class="page" id="page-categories">
       <div class="section-header"><div><div class="section-title">Categorias</div><div class="section-sub">Organize seus produtos</div></div><button class="btn btn-primary" onclick="App.openAddCategory()"><i class="fas fa-plus"></i> Nova</button></div>
       <div class="table-container"><div class="table-scroll"><table><thead><tr><th>Categoria</th><th>Ícone</th><th>Produtos</th><th>Total</th><th>Ações</th></tr></thead><tbody id="categoriesTable"></tbody></table></div></div>
     </div>
-
     <div class="page" id="page-budget">
       <div class="section-header"><div><div class="section-title">Orçamento</div><div class="section-sub" id="budgetMonthLabel">—</div></div><button class="btn btn-primary" onclick="App.openBudgetEdit()"><i class="fas fa-pen"></i> Definir</button></div>
       <div class="budget-card">
@@ -687,7 +674,6 @@ tbody tr:hover { background: var(--card-2); }
         </div>
       </div>
     </div>
-
     <div class="page" id="page-charts">
       <div class="section-header"><div><div class="section-title">Gráficos e Estatísticas</div><div class="section-sub">Análise profissional</div></div></div>
       <div class="chart-toolbar"><label>Filtrar por:</label><select id="chartListFilter" onchange="App.renderCharts()"><option value="">Lista atual</option></select><select id="chartStatusFilter" onchange="App.renderCharts()"><option value="all">Todos os produtos</option><option value="bought">Apenas comprados</option><option value="pending">Apenas pendentes</option></select></div>
@@ -700,7 +686,6 @@ tbody tr:hover { background: var(--card-2); }
         <div class="chart-card" style="grid-column: 1 / -1;"><div class="chart-title"><i class="fas fa-arrow-trend-up"></i> Evolução de Preço: <span id="productChartName" style="color:var(--accent);">Selecione um produto</span></div><select id="productChartSelect" class="filter-select" style="margin-bottom:12px;width:100%;" onchange="App.renderProductPriceChart(this.value)"><option value="">Selecione um produto...</option></select><div class="chart-wrapper" style="height:200px;"><canvas id="chart5"></canvas></div></div>
       </div>
     </div>
-
     <div class="page" id="page-reports">
       <div class="section-header"><div><div class="section-title">Relatórios</div><div class="section-sub">Exporte e compartilhe</div></div><button class="btn btn-primary" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar Lista</button></div>
       <div class="table-container" style="padding:6px;">
@@ -708,13 +693,11 @@ tbody tr:hover { background: var(--card-2); }
         <div style="padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><div style="font-weight:700;font-size:14px;"><i class="fas fa-share-nodes text-accent"></i> Compartilhar</div><div class="section-sub">WhatsApp / E-mail / Copiar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" onclick="App.shareEmail()"><i class="fas fa-envelope"></i> E-mail</button><button class="btn btn-ghost btn-sm" onclick="App.copyListText()"><i class="fas fa-copy"></i> Copiar</button></div></div>
       </div>
     </div>
-
     <div class="page" id="page-history">
       <div class="section-header"><div><div class="section-title">Histórico</div><div class="section-sub">Registro de atividades</div></div><button class="btn btn-danger btn-sm" onclick="App.clearHistory()"><i class="fas fa-trash"></i> Limpar</button></div>
       <div id="historyList"></div>
       <div id="historyEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-clock-rotate-left"></i></div><div class="empty-title">Sem atividades</div></div>
     </div>
-
     <div class="page" id="page-notifications">
       <div class="section-header"><div><div class="section-title">Notificações</div><div class="section-sub">Centro de atividades</div></div><div style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" onclick="App.markAllRead()"><i class="fas fa-check-double"></i> Marcar lidas</button><button class="btn btn-danger btn-sm" onclick="App.clearNotifications()"><i class="fas fa-trash"></i> Limpar</button></div></div>
       <div class="notif-filters"><div class="filter-chip active" data-nfilter="all" onclick="App.setNotifFilter('all')">Todas</div><div class="filter-chip" data-nfilter="unread" onclick="App.setNotifFilter('unread')">Não lidas</div><div class="filter-chip" data-nfilter="add" onclick="App.setNotifFilter('add')">Adições</div><div class="filter-chip" data-nfilter="edit" onclick="App.setNotifFilter('edit')">Edições</div><div class="filter-chip" data-nfilter="delete" onclick="App.setNotifFilter('delete')">Exclusões</div></div>
@@ -722,7 +705,6 @@ tbody tr:hover { background: var(--card-2); }
       <div id="notificationsList"></div>
       <div id="notificationsEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-bell-slash"></i></div><div class="empty-title">Sem notificações</div><div class="empty-text">Você está em dia.</div></div>
     </div>
-
     <div class="page" id="page-settings">
       <div class="section-header"><div><div class="section-title">Configurações</div><div class="section-sub">Personalize sua experiência</div></div></div>
       <div class="settings-grid">
@@ -763,7 +745,6 @@ tbody tr:hover { background: var(--card-2); }
     </div>
   </div>
 </div>
-
 <nav class="mobile-menu">
   <button class="mobile-menu-item active" data-page="dashboard" onclick="App.navigate('dashboard')"><i class="fas fa-chart-pie"></i><span>Início</span></button>
   <button class="mobile-menu-item" data-page="mylist" onclick="App.navigate('mylist')"><i class="fas fa-list-check"></i><span>Lista</span></button>
@@ -771,10 +752,8 @@ tbody tr:hover { background: var(--card-2); }
   <button class="mobile-menu-item" data-page="charts" onclick="App.navigate('charts')"><i class="fas fa-chart-line"></i><span>Gráficos</span></button>
   <button class="mobile-menu-item" data-page="settings" onclick="App.navigate('settings')"><i class="fas fa-gear"></i><span>Ajustes</span></button>
 </nav>
-
 <div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
 <div class="toast-container" id="toastContainer"></div>
-
 <script>
 const App = (() => {
   const DataLayer = {
@@ -788,7 +767,6 @@ const App = (() => {
   let state = { products: [], categories: [...DEFAULT_CATEGORIES], markets: [...DEFAULT_MARKETS], lists: [], activeListId: null, history: [], notifications: [], settings: { theme:'dark', notifications:true, budgetAlerts:true, userName:'', userEmail:'', userWhatsapp:'', userAvatar:'U' } };
   let charts = {}; let currentPage = 'dashboard'; let expandedProductId = null; let editingInlineId = null; let currentFilter = 'all'; let notifFilter = 'all'; let currentUser = null;
   let cloudReady = false; let unsubSnapshot = null; let cloudSaveTimer = null; let isApplyingRemote = false;
-
   function uid() { return Date.now().toString(36) + Math.random().toString(36).substr(2,6); }
   function escapeHtml(s) { return String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
   function toCents(v) { return Math.round((Number(v)||0)*100); }
@@ -811,7 +789,6 @@ const App = (() => {
       catch(e) { console.error('[Cloud] Erro:', e); resolve(false); }
     }, 500); });
   }
-
   function applyCloudData(data) {
     if (!data) return;
     isApplyingRemote = true;
@@ -832,7 +809,6 @@ const App = (() => {
     }
     DataLayer.save(state); applyTheme(); renderAll(); if (currentPage === 'charts') renderCharts(); isApplyingRemote = false;
   }
-
   function startRealtimeSync() {
     if (!currentUser) return;
     stopRealtimeSync();
@@ -842,9 +818,7 @@ const App = (() => {
       else { cloudReady = true; state.lists = [{ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() }]; state.activeListId = 'default_list'; saveState(); }
     }, (error) => { console.error('[Cloud] Sync error:', error); });
   }
-
   function stopRealtimeSync() { if (unsubSnapshot) { try { unsubSnapshot(); } catch(e){} unsubSnapshot = null; } cloudReady = false; }
-
   async function loadFromCloudOnce() {
     if (!currentUser) return;
     try {
@@ -853,7 +827,6 @@ const App = (() => {
       else { cloudReady = true; state.lists = [{ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() }]; state.activeListId = 'default_list'; await saveToCloud(); }
     } catch(e) { console.error('[Cloud] getDoc error:', e); }
   }
-
   function saveState() { DataLayer.save(state); if (currentUser && cloudReady) saveToCloud(); }
   function loadState() {
     const loaded = DataLayer.load(); if (loaded) state = { ...state, ...loaded };
@@ -865,7 +838,6 @@ const App = (() => {
     if (!state.lists.find(l => l.id === 'default_list')) state.lists.unshift({ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() });
     if (!state.activeListId && state.lists.length) state.activeListId = state.lists[0].id;
   }
-
   function getActiveList() { return state.lists.find(l => l.id === state.activeListId); }
   function getActiveProducts() { return state.activeListId ? state.products.filter(p => p.listId === state.activeListId) : []; }
   function getListProducts(id) { return state.products.filter(p => p.listId === id); }
@@ -873,14 +845,11 @@ const App = (() => {
   function getMarket(id) { return state.markets.find(m => m.id === id) || { name:'—' }; }
   function getListLabel(l) { if (!l) return '—'; if (l.isDefault) return '⭐ Lista Padrão'; const m=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']; return `${l.name} • ${m[l.month]} ${l.year}`; }
   function calcTotals(products) { let tc=0,bc=0,pc=0,qt=0,qb=0,qp=0; products.forEach(p => { const c=toCents(p.unitPrice)*(Number(p.quantity)||0); const q=Number(p.quantity)||0; tc+=c; qt+=q; if (p.bought) { bc+=c; qb+=q; } else { pc+=c; qp+=q; } }); return { total:tc/100, comprado:bc/100, pendente:pc/100, totalCents:tc, boughtCents:bc, pendingCents:pc, qtdTotal:qt, qtdComprado:qb, qtdPendente:qp }; }
-
   function addNotification(opts) { if (!state.settings.notifications) return; state.notifications.unshift({ id:uid(), type:opts.type||'info', category:opts.category||'info', title:opts.title, text:opts.text, icon:opts.icon||'fa-circle-info', time:new Date().toISOString(), read:false }); state.notifications = state.notifications.slice(0,200); saveState(); updateNotifBadge(); }
   function updateNotifBadge() { const unread = state.notifications.filter(n => !n.read).length; const badge = document.getElementById('notifBadge'); const dot = document.getElementById('topDot'); if (badge) { badge.textContent = unread>9?'9+':unread; badge.style.display = unread>0?'':'none'; } if (dot) dot.style.display = unread>0?'block':'none'; }
   function logHistory(type, desc, icon) { state.history.unshift({ id:uid(), type, description:desc, icon:icon||'fa-circle-info', time:new Date().toISOString() }); state.history = state.history.slice(0,300); saveState(); }
-
   function applyTheme() { document.documentElement.setAttribute('data-theme', state.settings.theme); const btn = document.getElementById('themeBtn'); if (btn) btn.innerHTML = state.settings.theme==='dark'?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>'; const sw = document.getElementById('themeSwitch'); if (sw) sw.classList.toggle('on', state.settings.theme==='dark'); const themeColorMeta = document.querySelector('meta[name="theme-color"]'); if (themeColorMeta) themeColorMeta.setAttribute('content', state.settings.theme==='dark'?'#080b14':'#f0f4fb'); }
   function toggleTheme() { state.settings.theme = state.settings.theme==='dark'?'light':'dark'; applyTheme(); saveState(); if (currentPage==='charts') renderCharts(); }
-
   function navigate(page) {
     currentPage = page; expandedProductId = null;
     document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
@@ -893,12 +862,10 @@ const App = (() => {
     renderPage(page); document.getElementById('sidebar').classList.remove('open'); window.scrollTo({ top:0, behavior:'smooth' });
   }
   function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
-
   function renderPage(page) {
     if (page==='dashboard') renderDashboard(); else if (page==='mylist') renderMyList(); else if (page==='lists') renderLists(); else if (page==='defaultlist') renderDefaultList(); else if (page==='products') renderProducts(); else if (page==='markets') renderMarkets(); else if (page==='categories') renderCategories(); else if (page==='budget') renderBudget(); else if (page==='charts') renderCharts(); else if (page==='history') renderHistory(); else if (page==='notifications') renderNotifications(); else if (page==='settings') renderProfile();
   }
   function renderAll() { renderDashboard(); renderMyList(); renderLists(); renderDefaultList(); renderProducts(); renderMarkets(); renderCategories(); renderBudget(); renderHistory(); renderNotifications(); renderFilters(); renderProfile(); renderListSelector(); updateNotifBadge(); }
-
   function renderDashboard() {
     const products = getActiveProducts(); const t = calcTotals(products); const list = getActiveList();
     document.getElementById('dashTotal').textContent = formatCents(t.totalCents); document.getElementById('dashComprado').textContent = formatCents(t.boughtCents); document.getElementById('dashPendente').textContent = formatCents(t.pendingCents); document.getElementById('dashQtd').textContent = t.qtdTotal;
@@ -906,7 +873,6 @@ const App = (() => {
     const pct = t.totalCents>0?Math.round((t.boughtCents/t.totalCents)*100):0; document.getElementById('progressPct').textContent = pct+'%'; document.getElementById('progressFill').style.width = pct+'%'; document.getElementById('progressBought').textContent = formatCents(t.boughtCents)+' comprado'; document.getElementById('progressRemaining').textContent = formatCents(t.pendingCents)+' restante';
     const lbl = getListLabel(list); document.getElementById('progressListLabel').textContent = lbl;
   }
-
   function renderDefaultList() {
     const search = (document.getElementById('searchDefault')?.value||'').toLowerCase(); const catF = document.getElementById('filterCategoryDefault')?.value||'';
     let items = getListProducts('default_list');
@@ -917,25 +883,21 @@ const App = (() => {
     const c = document.getElementById('filterCategoryDefault');
     if (c && c.options.length <= 1) { c.innerHTML = '<option value="">Categorias</option>'+state.categories.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); }
   }
-
   function renderListSelector() {
     const sel = document.getElementById('dashListSelector'); if (!sel) return;
     const sorted = [...state.lists].sort((a,b)=>{ if(a.isDefault) return -1; if(b.isDefault) return 1; if(a.year!==b.year) return b.year-a.year; if(a.month!==b.month) return b.month-a.month; return (a.name||'').localeCompare(b.name||''); });
     sel.innerHTML = sorted.length ? sorted.map(l=>`<option value="${l.id}" ${l.id===state.activeListId?'selected':''}>${escapeHtml(getListLabel(l))}</option>`).join('') : '<option>Nenhuma lista</option>';
   }
   function selectActiveList(id) { state.activeListId = id; saveState(); renderAll(); if (currentPage==='charts') renderCharts(); toast('Lista ativa alterada','success'); }
-
   function productCardHtml(p, isDefault=false) {
     const cat = getCategory(p.categoryId); const mk = getMarket(p.marketId); const totalCents = toCents(p.unitPrice)*(Number(p.quantity)||0);
     const isExp = expandedProductId===p.id; const isEdit = editingInlineId===p.id;
-    
     let priceChangeHtml = '';
     if (p.priceHistory && p.priceHistory.length > 0) {
       const last = p.priceHistory[p.priceHistory.length - 1]; const diff = p.unitPrice - last.oldPrice;
       if (diff > 0.001) { const pct = ((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<span class="price-change up"><i class="fas fa-arrow-up"></i> ${pct}%</span>`; } 
       else if (diff < -0.001) { const pct = Math.abs((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<span class="price-change down"><i class="fas fa-arrow-down"></i> ${pct}%</span>`; }
     }
-
     return `<div class="product-card ${p.bought?'bought':'pending'} ${isExp?'expanded':''}" data-id="${p.id}">
       <div class="product-row" onclick="App.toggleExpand('${p.id}', event)">
         <div class="check-box ${p.bought?'checked':''}" onclick="event.stopPropagation(); App.toggleBought('${p.id}')"><i class="fas fa-check"></i></div>
@@ -957,7 +919,6 @@ const App = (() => {
       <div class="product-expansion" onclick="event.stopPropagation()">${isEdit?inlineEditFormHtml(p):productDetailHtml(p,cat,mk,totalCents)}</div>
     </div>`;
   }
-
   function productDetailHtml(p, cat, mk, totalCents) {
     const icon = cat.icon?.startsWith('fa-') ? `fas ${cat.icon}` : 'fas fa-box'; const list = state.lists.find(l => l.id === p.listId);
     let historyHtml = '';
@@ -983,7 +944,6 @@ const App = (() => {
       <button class="btn btn-danger btn-sm" onclick="App.deleteProduct('${p.id}')"><i class="fas fa-trash"></i> Excluir</button>
     </div>`;
   }
-
   function inlineEditFormHtml(p) {
     return `<div class="inline-edit-form">
       <div class="form-grid">
@@ -1001,8 +961,7 @@ const App = (() => {
       </div>
     </div>`;
   }
-
-  function toggleExpand(id, ev) { if (ev) ev.stopPropagation(); expandedProductId = expandedProductId===id?null:id; if (editingInlineId && editingInlineId !== expandedProductId) editingInlineId = null; renderPage(currentPage); }
+    function toggleExpand(id, ev) { if (ev) ev.stopPropagation(); expandedProductId = expandedProductId===id?null:id; if (editingInlineId && editingInlineId !== expandedProductId) editingInlineId = null; renderPage(currentPage); }
   function startInlineEdit(id) { 
     editingInlineId = id; 
     expandedProductId = id; 
@@ -1018,7 +977,6 @@ const App = (() => {
     setTimeout(()=>{ const el = document.getElementById('ie_price'); if (el) setupMoneyInput(el); }, 50); 
   }
   function cancelInlineEdit() { editingInlineId = null; renderPage(currentPage); }
-
   function saveInlineEdit(id) {
     const p = state.products.find(x=>x.id===id); if (!p) return;
     const name = document.getElementById('ie_name').value.trim(); const newPrice = parseMoney(document.getElementById('ie_price').value); const qty = parseInt(document.getElementById('ie_qty').value)||0;
@@ -1034,18 +992,15 @@ const App = (() => {
     p.name = name; p.categoryId = document.getElementById('ie_category').value; p.marketId = document.getElementById('ie_market').value; p.unitPrice = newPrice; p.quantity = qty; p.unit = document.getElementById('ie_unit').value.trim()||'un'; p.notes = document.getElementById('ie_notes').value.trim(); p.updatedAt = new Date().toISOString();
     logHistory('edit', `Produto editado: ${name}`, 'fa-pen'); saveState(); editingInlineId = null; renderAll(); checkBudgetAlerts(); toast('Produto atualizado','success');
   }
-
   function toggleBought(id) { const p = state.products.find(x=>x.id===id); if (!p) return; p.bought = !p.bought; p.updatedAt = new Date().toISOString(); addNotification({ type:'success', category:'edit', title:`${p.bought?'Marcado':'Desmarcado'}: ${p.name}`, text:p.bought?'Comprado':'Pendente', icon:p.bought?'fa-check':'fa-rotate-left' }); logHistory('edit', `${p.name} ${p.bought?'comprado':'desmarcado'}`, p.bought?'fa-check':'fa-rotate-left'); saveState(); renderAll(); if (currentPage==='charts') renderCharts(); }
   function duplicateProduct(id) { const p = state.products.find(x=>x.id===id); if (!p) return; const cp = { ...p, id:'prod_'+uid(), name:p.name+' (cópia)', createdAt:new Date().toISOString(), bought:false, priceHistory: [] }; state.products.push(cp); logHistory('add', `Produto duplicado: ${p.name}`, 'fa-copy'); saveState(); renderAll(); toast('Produto duplicado','success'); }
   function deleteProduct(id) { const p = state.products.find(x=>x.id===id); if (!p) return; if (!confirm(`Excluir "${p.name}"?`)) return; state.products = state.products.filter(x=>x.id!==id); addNotification({ type:'danger', category:'delete', title:`Produto excluído: ${p.name}`, text:'Removido', icon:'fa-trash' }); logHistory('delete', `Produto excluído: ${p.name}`, 'fa-trash'); saveState(); renderAll(); toast('Produto excluído','success'); }
-
   function setFilter(f) { currentFilter = f; document.querySelectorAll('.filter-chip[data-filter]').forEach(el=>el.classList.toggle('active', el.dataset.filter===f)); renderMyList(); }
   function renderFilters() {
     const c = document.getElementById('filterCategory'); if (c) { const cur = c.value; c.innerHTML = '<option value="">Categorias</option>'+state.categories.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); c.value = cur; }
     const m = document.getElementById('filterMarket'); if (m) { const cur = m.value; m.innerHTML = '<option value="">Mercados</option>'+state.markets.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); m.value = cur; }
     const ch = document.getElementById('chartListFilter'); if (ch) { const cur = ch.value; ch.innerHTML = '<option value="">Lista atual</option>'+state.lists.map(l=>`<option value="${l.id}">${escapeHtml(getListLabel(l))}</option>`).join(''); ch.value = cur; }
   }
-
   function renderMyList() {
     const search = (document.getElementById('searchInput')?.value||'').toLowerCase(); const catF = document.getElementById('filterCategory')?.value||''; const mkF = document.getElementById('filterMarket')?.value||''; const sort = document.getElementById('sortBy')?.value||'name';
     let items = getActiveProducts();
@@ -1056,7 +1011,6 @@ const App = (() => {
     const el = document.getElementById('mylistProducts'); const empty = document.getElementById('mylistEmpty');
     if (!items.length) { el.innerHTML=''; empty.classList.remove('hidden'); } else { empty.classList.add('hidden'); el.innerHTML = items.map(p=>productCardHtml(p)).join(''); }
   }
-
   function renderLists() {
     const container = document.getElementById('listsHistory'); const normalLists = state.lists.filter(l => !l.isDefault);
     if (!normalLists.length) { container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="fas fa-calendar"></i></div><div class="empty-title">Nenhuma lista criada</div><div class="empty-text">Crie sua primeira lista mensal.</div><button class="btn btn-primary" onclick="App.openNewList()"><i class="fas fa-plus"></i> Criar Lista</button></div>`; return; }
@@ -1070,17 +1024,14 @@ const App = (() => {
       }).join('')}</div></div>`;
     }).join('');
   }
-
   function renderProducts() {
     const search = (document.getElementById('searchProducts')?.value||'').toLowerCase(); let items = [...state.products]; if (search) items = items.filter(p=>p.name.toLowerCase().includes(search)); items.sort((a,b)=>a.name.localeCompare(b.name));
     const tbody = document.getElementById('productsTable'); const empty = document.getElementById('productsEmpty');
     if (!items.length) { tbody.innerHTML=''; empty.classList.remove('hidden'); return; } empty.classList.add('hidden');
     tbody.innerHTML = items.map(p => { const cat = getCategory(p.categoryId); const mk = getMarket(p.marketId); return `<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(cat.name)}</td><td>${escapeHtml(mk.name)}</td><td>${formatMoney(p.unitPrice)}</td><td>${p.quantity}</td><td class="text-accent">${formatCents(toCents(p.unitPrice)*(Number(p.quantity)||0))}</td><td>${p.bought?'<span class="badge badge-comprado"><i class="fas fa-check"></i> Comprado</span>':'<span class="badge badge-pendente"><i class="fas fa-clock"></i> Pendente</span>'}</td><td><div class="action-btns"><button class="mini-btn" onclick="App.toggleBought('${p.id}')"><i class="fas fa-${p.bought?'rotate-left':'check'}"></i></button><button class="mini-btn" onclick="App.startInlineEdit('${p.id}')"><i class="fas fa-pen"></i></button><button class="mini-btn danger" onclick="App.deleteProduct('${p.id}')"><i class="fas fa-trash"></i></button></div></td></tr>`; }).join('');
   }
-
   function renderMarkets() { const tbody = document.getElementById('marketsTable'); tbody.innerHTML = state.markets.map(m => { const prods = state.products.filter(p=>p.marketId===m.id); const total = prods.reduce((s,p)=>s+toCents(p.unitPrice)*(Number(p.quantity)||0),0); return `<tr><td><strong>${escapeHtml(m.name)}</strong></td><td>${prods.length}</td><td class="text-accent">${formatCents(total)}</td><td><div class="action-btns"><button class="mini-btn" onclick="App.openEditMarket('${m.id}')"><i class="fas fa-pen"></i></button><button class="mini-btn danger" onclick="App.deleteMarket('${m.id}')"><i class="fas fa-trash"></i></button></div></td></tr>`; }).join(''); }
   function renderCategories() { const tbody = document.getElementById('categoriesTable'); tbody.innerHTML = state.categories.map(c => { const prods = state.products.filter(p=>p.categoryId===c.id); const total = prods.reduce((s,p)=>s+toCents(p.unitPrice)*(Number(p.quantity)||0),0); return `<tr><td><strong>${escapeHtml(c.name)}</strong></td><td><i class="fas ${c.icon}"></i></td><td>${prods.length}</td><td class="text-accent">${formatCents(total)}</td><td><div class="action-btns"><button class="mini-btn" onclick="App.openEditCategory('${c.id}')"><i class="fas fa-pen"></i></button><button class="mini-btn danger" onclick="App.deleteCategory('${c.id}')"><i class="fas fa-trash"></i></button></div></td></tr>`; }).join(''); }
-
   function renderBudget() {
     const list = getActiveList(); const t = calcTotals(getActiveProducts()); const budget = list?.budget || 0;
     document.getElementById('budgetAmount').textContent = formatMoney(budget); document.getElementById('budgetTotal').textContent = formatCents(t.totalCents); document.getElementById('budgetBought').textContent = formatCents(t.boughtCents); document.getElementById('budgetRemaining').textContent = formatCents(t.pendingCents);
@@ -1090,17 +1041,14 @@ const App = (() => {
     const status = budget<=0?'Nenhum orçamento definido':pct>=100?`Estourado em ${formatMoney(t.totalCents/100-budget)}`:pct>80?`Atenção: ${pct.toFixed(0)}% usado`:`${pct.toFixed(0)}% do orçamento usado`;
     document.getElementById('budgetStatus').textContent = status;
   }
-
   function renderHistory() { const el = document.getElementById('historyList'); const empty = document.getElementById('historyEmpty'); if (!state.history.length) { el.innerHTML=''; empty.classList.remove('hidden'); return; } empty.classList.add('hidden'); el.innerHTML = state.history.map(h => `<div class="history-item"><div class="history-icon"><i class="fas ${h.icon}" style="color:var(--accent);"></i></div><div class="history-content"><div class="history-desc">${escapeHtml(h.description)}</div><div class="history-time"><i class="fas fa-clock"></i> ${formatDate(h.time)}</div></div></div>`).join(''); }
   function renderNotifications() { const search = (document.getElementById('notifSearch')?.value||'').toLowerCase(); let items = [...state.notifications]; if (notifFilter==='unread') items = items.filter(n=>!n.read); else if (notifFilter!=='all') items = items.filter(n=>n.category===notifFilter); if (search) items = items.filter(n=>(n.title+' '+n.text).toLowerCase().includes(search)); const el = document.getElementById('notificationsList'); const empty = document.getElementById('notificationsEmpty'); if (!items.length) { el.innerHTML=''; empty.classList.remove('hidden'); return; } empty.classList.add('hidden'); el.innerHTML = items.map(n => `<div class="notif-item ${n.type} ${n.read?'':'unread'}" onclick="App.markRead('${n.id}')"><div class="notif-icon"><i class="fas ${n.icon}" style="color:var(--${n.type==='success'?'green':n.type==='danger'?'red':n.type==='warning'?'orange':'accent'});"></i></div><div class="notif-content"><div class="notif-title">${escapeHtml(n.title)}</div><div class="notif-text">${escapeHtml(n.text)}</div><div class="notif-time">${formatDate(n.time)}</div></div><button class="notif-close" onclick="event.stopPropagation(); App.deleteNotification('${n.id}')"><i class="fas fa-xmark"></i></button></div>`).join(''); }
-
   function renderProfile() {
     document.getElementById('cfgName').value = state.settings.userName||''; document.getElementById('cfgWhatsapp').value = state.settings.userWhatsapp||''; document.getElementById('cfgEmail').value = state.settings.userEmail||'';
     const name = state.settings.userName||'Usuário'; document.getElementById('userNameMini').textContent = name; document.getElementById('userEmailMini').textContent = state.settings.userEmail||'usuario@email.com'; document.getElementById('userAvatarMini').textContent = (name[0]||'U').toUpperCase();
     document.getElementById('themeSwitch').classList.toggle('on', state.settings.theme==='dark'); document.getElementById('notifSwitch').classList.toggle('on', state.settings.notifications); document.getElementById('budgetAlertSwitch').classList.toggle('on', state.settings.budgetAlerts);
     const wa = document.getElementById('cfgWhatsapp'); if (wa && !wa._bound) { wa._bound = true; wa.addEventListener('input', ()=>maskWhatsapp(wa)); }
   }
-
   function renderCharts() {
     if (!window.Chart) return;
     const gridEl = document.getElementById('chartsGrid'); const emptyEl = document.getElementById('chartsEmpty'); const filterId = document.getElementById('chartListFilter')?.value||''; const statusF = document.getElementById('chartStatusFilter')?.value||'all'; const listId = filterId || state.activeListId;
@@ -1119,7 +1067,6 @@ const App = (() => {
     if (ch4) charts.chart4 = new Chart(ch4, { type:'line', data:{ labels:mKeys, datasets:[{ label:'Total mensal', data:mKeys.map(k=>byMonth[k]), borderColor:'#4f8eff', backgroundColor:'rgba(79,142,255,0.15)', tension:0.4, fill:true, pointBackgroundColor:'#10d9a0', pointRadius:5 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ ticks:{ color:txtColor, callback:v=>'R$ '+v.toFixed(0) }, grid:{ color:gridColor } }, x:{ ticks:{ color:txtColor }, grid:{ display:false } } } } });
     const sel = document.getElementById('productChartSelect'); if (sel && sel.options.length <= 1) { const uniqueProducts = [...new Set(state.products.map(p => p.name))]; sel.innerHTML = '<option value="">Selecione um produto...</option>' + uniqueProducts.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join(''); }
   }
-
   function renderProductPriceChart(productName) {
     if (!productName) { document.getElementById('productChartName').textContent = 'Selecione um produto'; return; }
     document.getElementById('productChartName').textContent = productName;
@@ -1130,18 +1077,15 @@ const App = (() => {
     const isDark = state.settings.theme==='dark'; const gridColor = isDark?'rgba(35,45,71,0.5)':'rgba(220,228,240,0.7)'; const txtColor = isDark?'#8b95b0':'#5a6b87';
     charts.chart5 = new Chart(ctx, { type: 'line', data: { labels: labels, datasets: [{ label: 'Preço (R$)', data: data, borderColor: '#f7a01e', backgroundColor: 'rgba(247,160,30,0.15)', tension: 0.4, fill: true, pointBackgroundColor: '#4f8eff', pointRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: txtColor, callback: v => 'R$ ' + v.toFixed(2) }, grid: { color: gridColor } }, x: { ticks: { color: txtColor }, grid: { display: false } } } } });
   }
-
   function openModal(html) { document.getElementById('modalContent').innerHTML = html; document.getElementById('modalOverlay').classList.add('active'); }
   function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
   function toast(msg, type='info') { const c = document.getElementById('toastContainer'); const t = document.createElement('div'); t.className = 'toast ' + type; const icon = type==='success'?'fa-check-circle':type==='error'?'fa-circle-xmark':type==='warning'?'fa-triangle-exclamation':'fa-circle-info'; t.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(msg)}</span>`; c.appendChild(t); setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(100%)'; setTimeout(()=>t.remove(),300); }, 3000); }
-
   function openAddProduct(targetListId = null, isDefault = false) {
     if (currentPage === 'defaultlist') isDefault = true;
     const listId = targetListId || (isDefault ? 'default_list' : state.activeListId); if (!listId) return toast('Nenhuma lista ativa','warning');
     openModal(`<div class="modal-header"><div class="modal-title">Adicionar Produto ${isDefault ? '(Padrão)' : ''}</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-grid"><div class="form-group full"><label>Nome *</label><input type="text" id="ap_name" placeholder="Ex: Arroz 5kg"></div><div class="form-group"><label>Categoria</label><select id="ap_category">${state.categories.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</select></div><div class="form-group"><label>Mercado</label><select id="ap_market">${state.markets.map(m=>`<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('')}</select></div><div class="form-group"><label>Valor Unit. *</label><input type="text" id="ap_price" class="money-input" placeholder="0,00"></div><div class="form-group"><label>Quantidade *</label><input type="number" id="ap_qty" value="1" min="1"></div><div class="form-group"><label>Unidade</label><input type="text" id="ap_unit" value="un"></div><div class="form-group full"><label>Observações</label><textarea id="ap_notes" placeholder="Opcional"></textarea></div></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.saveProduct('${listId}')"><i class="fas fa-check"></i> Salvar</button></div>`);
     setupMoneyInput(document.getElementById('ap_price')); setTimeout(()=>document.getElementById('ap_name')?.focus(), 100);
   }
-
   function saveProduct(targetListId) {
     const name = document.getElementById('ap_name').value.trim(); const price = parseMoney(document.getElementById('ap_price').value); const qty = parseInt(document.getElementById('ap_qty').value)||0;
     if (!name) return toast('Informe o nome','error'); if (price<=0) return toast('Valor inválido','error'); if (qty<=0) return toast('Quantidade inválida','error');
@@ -1149,12 +1093,10 @@ const App = (() => {
     addNotification({ type:'success', category:'add', title:`Produto adicionado: ${name}`, text:formatMoney(price*qty), icon:'fa-plus' }); logHistory('add', `Produto adicionado: ${name}`, 'fa-plus');
     saveState(); closeModal(); renderAll(); checkBudgetAlerts(); toast('Produto adicionado','success');
   }
-
   function openNewList() {
     const now = new Date(); const mn = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']; const dm = now.getMonth(), dy = now.getFullYear();
     openModal(`<div class="modal-header"><div class="modal-title">Nova Lista</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-grid"><div class="form-group full"><label>Nome *</label><input type="text" id="nl_name" value="Compras de ${mn[dm]}"></div><div class="form-group"><label>Mês</label><select id="nl_month">${mn.map((n,i)=>`<option value="${i}" ${i===dm?'selected':''}>${n}</option>`).join('')}</select></div><div class="form-group"><label>Ano</label><input type="number" id="nl_year" value="${dy}" min="2000" max="2100"></div><div class="form-group full"><label>Descrição</label><input type="text" id="nl_desc" placeholder="Opcional"></div></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.createList()">Criar</button></div>`);
   }
-
   function createList() {
     const name = document.getElementById('nl_name').value.trim(); const month = parseInt(document.getElementById('nl_month').value); const year = parseInt(document.getElementById('nl_year').value); const desc = document.getElementById('nl_desc').value.trim();
     if (!name) return toast('Informe o nome','error'); if (isNaN(month)||isNaN(year)||year<2000||year>2100) return toast('Data inválida','error');
@@ -1163,7 +1105,6 @@ const App = (() => {
     addNotification({ type:'success', category:'add', title:'Nova lista criada', text:name, icon:'fa-calendar-plus' }); logHistory('list', `Lista criada: ${name}`, 'fa-calendar-plus');
     saveState(); closeModal(); renderAll(); toast('Lista criada','success');
   }
-
   function copyDefaultListToMonth() {
     const now = new Date(); const defaultProducts = getListProducts('default_list');
     if (defaultProducts.length === 0) return toast('Sua Lista Padrão está vazia','warning');
@@ -1173,35 +1114,29 @@ const App = (() => {
     defaultProducts.forEach(p => { state.products.push({ ...p, id: 'prod_'+uid(), listId: newList.id, bought: false, priceHistory: [], createdAt: new Date().toISOString() }); });
     state.activeListId = newList.id; logHistory('list', `Lista mensal criada a partir da Padrão`, 'fa-copy'); saveState(); renderAll(); navigate('mylist'); toast('Lista do mês criada com sucesso!','success');
   }
-
   function openEditList(id) { const l = state.lists.find(x=>x.id===id); if (!l) return; openModal(`<div class="modal-header"><div class="modal-title">Editar Lista</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-group mb-3"><label>Nome *</label><input type="text" id="el_name" value="${escapeHtml(l.name)}"></div><div class="form-group mb-3"><label>Descrição</label><input type="text" id="el_desc" value="${escapeHtml(l.description||'')}"></div><div class="form-group"><label>Orçamento</label><input type="text" id="el_budget" class="money-input" value="${(l.budget||0).toFixed(2).replace('.',',')}"></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.saveListEdit('${id}')">Salvar</button></div>`); setupMoneyInput(document.getElementById('el_budget')); }
   function saveListEdit(id) { const l = state.lists.find(x=>x.id===id); if (!l) return; const name = document.getElementById('el_name').value.trim(); if (!name) return toast('Informe o nome','error'); l.name = name; l.description = document.getElementById('el_desc').value.trim(); l.budget = parseMoney(document.getElementById('el_budget').value); logHistory('list', `Lista editada: ${name}`, 'fa-pen'); saveState(); closeModal(); renderAll(); toast('Lista atualizada','success'); }
   function duplicateList(id) { const src = state.lists.find(x=>x.id===id); if (!src) return; const nl = { ...src, id:'list_'+uid(), name:src.name+' (cópia)', createdAt:new Date().toISOString() }; getListProducts(id).forEach(p => state.products.push({ ...p, id:'prod_'+uid(), listId:nl.id, createdAt:new Date().toISOString(), priceHistory: [] })); state.lists.push(nl); logHistory('list', `Lista duplicada: ${src.name}`, 'fa-copy'); saveState(); renderAll(); toast('Lista duplicada','success'); }
   function deleteList(id) { const l = state.lists.find(x=>x.id===id); if (!l) return; if (l.isDefault) return toast('A Lista Padrão não pode ser excluída','error'); if (!confirm(`Excluir a lista "${l.name}"? Todos os produtos serão removidos.`)) return; state.products = state.products.filter(p=>p.listId!==id); state.lists = state.lists.filter(x=>x.id!==id); if (state.activeListId===id) state.activeListId = state.lists[0]?.id || null; logHistory('delete', `Lista excluída: ${l.name}`, 'fa-trash'); saveState(); renderAll(); toast('Lista excluída','success'); }
-
   function openAddMarket() { openModal(`<div class="modal-header"><div class="modal-title">Novo Mercado</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-group"><label>Nome *</label><input type="text" id="nm_name" placeholder="Ex: Carrefour"></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.createMarket()">Criar</button></div>`); }
   function createMarket() { const name = document.getElementById('nm_name').value.trim(); if (!name) return toast('Informe o nome','error'); state.markets.push({ id:'mk_'+uid(), name }); logHistory('market', `Mercado criado: ${name}`, 'fa-store'); saveState(); closeModal(); renderAll(); toast('Mercado criado','success'); }
   function openEditMarket(id) { const m = state.markets.find(x=>x.id===id); if (!m) return; openModal(`<div class="modal-header"><div class="modal-title">Editar Mercado</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-group"><label>Nome *</label><input type="text" id="em_name" value="${escapeHtml(m.name)}"></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.saveMarketEdit('${id}')">Salvar</button></div>`); }
   function saveMarketEdit(id) { const m = state.markets.find(x=>x.id===id); if (!m) return; const n = document.getElementById('em_name').value.trim(); if (!n) return toast('Informe o nome','error'); m.name = n; logHistory('market', `Mercado editado: ${n}`, 'fa-pen'); saveState(); closeModal(); renderAll(); toast('Mercado atualizado','success'); }
   function deleteMarket(id) { const m = state.markets.find(x=>x.id===id); if (!m) return; if (!confirm(`Excluir mercado "${m.name}"?`)) return; state.markets = state.markets.filter(x=>x.id!==id); state.products.forEach(p => { if (p.marketId===id) p.marketId = state.markets[0]?.id; }); logHistory('delete', `Mercado excluído: ${m.name}`, 'fa-trash'); saveState(); renderAll(); toast('Mercado excluído','success'); }
-
   function openAddCategory() { openModal(`<div class="modal-header"><div class="modal-title">Nova Categoria</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-group mb-3"><label>Nome *</label><input type="text" id="nc_name" placeholder="Ex: Frutas"></div><div class="form-group"><label>Ícone (Font Awesome)</label><input type="text" id="nc_icon" placeholder="fa-apple-whole" value="fa-box"></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.createCategory()">Criar</button></div>`); }
   function createCategory() { const name = document.getElementById('nc_name').value.trim(); if (!name) return toast('Informe o nome','error'); let icon = document.getElementById('nc_icon').value.trim()||'fa-box'; if (!icon.startsWith('fa-')) icon = 'fa-'+icon; state.categories.push({ id:'cat_'+uid(), name, icon }); logHistory('category', `Categoria criada: ${name}`, 'fa-tags'); saveState(); closeModal(); renderAll(); toast('Categoria criada','success'); }
   function openEditCategory(id) { const c = state.categories.find(x=>x.id===id); if (!c) return; openModal(`<div class="modal-header"><div class="modal-title">Editar Categoria</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-group mb-3"><label>Nome *</label><input type="text" id="ec_name" value="${escapeHtml(c.name)}"></div><div class="form-group"><label>Ícone</label><input type="text" id="ec_icon" value="${escapeHtml(c.icon)}"></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.saveCategoryEdit('${id}')">Salvar</button></div>`); }
   function saveCategoryEdit(id) { const c = state.categories.find(x=>x.id===id); if (!c) return; const n = document.getElementById('ec_name').value.trim(); if (!n) return toast('Informe o nome','error'); let icon = document.getElementById('ec_icon').value.trim()||'fa-box'; if (!icon.startsWith('fa-')) icon = 'fa-'+icon; c.name = n; c.icon = icon; logHistory('category', `Categoria editada: ${n}`, 'fa-pen'); saveState(); closeModal(); renderAll(); toast('Categoria atualizada','success'); }
   function deleteCategory(id) { const c = state.categories.find(x=>x.id===id); if (!c) return; if (!confirm(`Excluir categoria "${c.name}"?`)) return; state.categories = state.categories.filter(x=>x.id!==id); state.products.forEach(p => { if (p.categoryId===id) p.categoryId = state.categories[0]?.id; }); logHistory('delete', `Categoria excluída: ${c.name}`, 'fa-trash'); saveState(); renderAll(); toast('Categoria excluída','success'); }
-
   function openBudgetEdit() { const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning'); openModal(`<div class="modal-header"><div class="modal-title">Definir Orçamento</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><div class="form-group"><label>Orçamento da lista "${escapeHtml(l.name)}" *</label><input type="text" id="be_budget" class="money-input" value="${(l.budget||0).toFixed(2).replace('.',',')}"></div></div><div class="modal-footer"><button class="btn btn-ghost" onclick="App.closeModal()">Cancelar</button><button class="btn btn-primary" onclick="App.saveBudget()">Salvar</button></div>`); setupMoneyInput(document.getElementById('be_budget')); }
   function saveBudget() { const l = getActiveList(); if (!l) return; l.budget = parseMoney(document.getElementById('be_budget').value); logHistory('budget', `Orçamento definido: ${formatMoney(l.budget)}`, 'fa-wallet'); saveState(); closeModal(); renderAll(); toast('Orçamento atualizado','success'); }
   function checkBudgetAlerts() { if (!state.settings.budgetAlerts) return; const l = getActiveList(); if (!l || !l.budget) return; const t = calcTotals(getActiveProducts()); const pct = (t.totalCents/100/l.budget)*100; if (pct>=100) addNotification({ type:'danger', title:'Orçamento estourado!', text:`${formatCents(t.totalCents)} de ${formatMoney(l.budget)}`, icon:'fa-triangle-exclamation' }); else if (pct>80) addNotification({ type:'warning', title:'Próximo do limite', text:`${pct.toFixed(0)}% do orçamento usado`, icon:'fa-exclamation' }); }
-
   function setNotifFilter(f) { notifFilter = f; document.querySelectorAll('.filter-chip[data-nfilter]').forEach(el=>el.classList.toggle('active', el.dataset.nfilter===f)); renderNotifications(); }
   function markRead(id) { const n = state.notifications.find(x=>x.id===id); if (n) { n.read = true; saveState(); updateNotifBadge(); renderNotifications(); } }
   function markAllRead() { state.notifications.forEach(n=>n.read=true); saveState(); updateNotifBadge(); renderNotifications(); toast('Todas marcadas como lidas','success'); }
   function deleteNotification(id) { state.notifications = state.notifications.filter(n=>n.id!==id); saveState(); updateNotifBadge(); renderNotifications(); }
   function clearNotifications() { if (!confirm('Limpar todas as notificações?')) return; state.notifications = []; saveState(); updateNotifBadge(); renderNotifications(); toast('Notificações limpas','success'); }
   function clearHistory() { if (!confirm('Limpar todo o histórico?')) return; state.history = []; saveState(); renderHistory(); toast('Histórico limpo','success'); }
-
   function saveProfile() {
     const name = document.getElementById('cfgName').value.trim(); const wa = document.getElementById('cfgWhatsapp').value.trim(); const email = document.getElementById('cfgEmail').value.trim();
     if (email && !validateEmail(email)) return toast('E-mail inválido','error'); if (wa && !validateWhatsapp(wa)) return toast('WhatsApp inválido','error');
@@ -1210,7 +1145,6 @@ const App = (() => {
   }
   function toggleSetting(key) { if (key==='notifications') { state.settings.notifications = !state.settings.notifications; document.getElementById('notifSwitch').classList.toggle('on', state.settings.notifications); } else if (key==='budgetAlerts') { state.settings.budgetAlerts = !state.settings.budgetAlerts; document.getElementById('budgetAlertSwitch').classList.toggle('on', state.settings.budgetAlerts); } saveState(); }
   function logout() { if (!confirm('Sair da conta?')) return; try { stopRealtimeSync(); DataLayer.save(state); if (window.fbSignOut && window.fbAuth) { window.fbSignOut(window.fbAuth).catch(e => console.error('Erro signOut:', e)); } } catch(e) { console.error(e); } currentUser = null; state.settings.userName = ''; state.settings.userWhatsapp = ''; state.settings.userEmail = ''; localStorage.removeItem('mp_logged_in'); document.getElementById('loginScreen').style.display = 'flex'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide'); }
-
   function openExportModal() {
     const l = getActiveList();
     openModal(`<div class="modal-header"><div class="modal-title">Exportar / Compartilhar</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><p style="font-size:12.5px;color:var(--text-2);margin-bottom:14px;">Lista: <strong>${escapeHtml(getListLabel(l))}</strong></p><div class="export-options">
@@ -1239,14 +1173,12 @@ const App = (() => {
     s += `\n_Gerado por Mercado Pro_`;
     return s;
   }
-
   function shareWhatsapp() {
     const l = getActiveList();
     if (!l) return toast('Crie uma lista primeiro', 'warning');
     const txt = encodeURIComponent(buildListText(l.id));
     window.open('https://wa.me/?text=' + txt, '_blank');
   }
-
   async function shareEmail() {
     const l = getActiveList();
     if (!l) return toast('Crie uma lista primeiro', 'warning');
@@ -1258,7 +1190,6 @@ const App = (() => {
     window.open(`https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
     toast('Abrindo Gmail...', 'success');
   }
-
   async function openGmailCompose(to, subject, body) {
     if (navigator.share) {
       try { await navigator.share({ title: subject || 'Mercado Pro', text: body || '', url: to ? `mailto:${to}` : undefined }); toast('Compartilhado!', 'success'); return; } catch (err) { if (err.name === 'AbortError') return; }
@@ -1266,7 +1197,6 @@ const App = (() => {
     window.open(`https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
     toast('Abrindo Gmail...', 'success');
   }
-
   async function copyListText() {
     const l = getActiveList();
     if (!l) return toast('Crie uma lista primeiro', 'warning');
@@ -1282,7 +1212,6 @@ const App = (() => {
       toast('Lista copiada com sucesso!', 'success');
     } catch (e) { toast('Erro ao copiar. Tente novamente.', 'error'); }
   }
-
   function exportReport(fmt) {
     const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning'); const products = getActiveProducts(); const t = calcTotals(products);
     const rows = products.map(p => { const cat = getCategory(p.categoryId), mk = getMarket(p.marketId); return [p.name, cat.name, mk.name, p.quantity, p.unit||'un', p.unitPrice.toFixed(2), (p.unitPrice*p.quantity).toFixed(2), p.bought?'Sim':'Não', formatDateShort(p.createdAt)]; });
@@ -1301,7 +1230,6 @@ const App = (() => {
         doc.text(getListLabel(l), 14, 28); 
         doc.setFontSize(9);
         doc.text('Gerado em: '+new Date().toLocaleString('pt-BR'), 14, 34); 
-        
         doc.autoTable({ 
           startY: 40, 
           head: [headers], 
@@ -1318,7 +1246,6 @@ const App = (() => {
             doc.text(str, data.settings.margin.left, doc.internal.pageSize.height - 10);
           }
         }); 
-        
         const finalY = doc.lastAutoTable.finalY + 10; 
         doc.setFontSize(10); 
         doc.setTextColor(16,217,160); 
@@ -1331,7 +1258,6 @@ const App = (() => {
       } 
     }
   }
-
   function initAuthUI() {
     const btnLogin = document.getElementById('btnLogin'); const btnRegister = document.getElementById('btnRegister'); const btnForgotPassword = document.getElementById('btnForgotPassword'); const errEl = document.getElementById('loginError');
     const showErr = (msg) => { errEl.textContent = msg; errEl.style.display = 'block'; setTimeout(()=>errEl.style.display='none', 6000); };
@@ -1358,7 +1284,6 @@ const App = (() => {
       }
     }, 100);
   }
-
   function triggerInstall() {
     if (window.deferredPrompt) {
       window.deferredPrompt.prompt();
@@ -1375,7 +1300,6 @@ const App = (() => {
       toast('Instalação não suportada neste navegador', 'warning');
     }
   }
-
   function init() { 
     loadState(); 
     applyTheme(); 
@@ -1383,11 +1307,9 @@ const App = (() => {
     initAuthUI(); 
     document.querySelectorAll('.nav-item').forEach(item => { item.addEventListener('click', function(e) { const page = this.getAttribute('data-page'); if (page) { e.preventDefault(); navigate(page); } }); }); 
     setInterval(()=>{ if (currentPage==='charts') renderCharts(); }, 60000); 
-
     let touchStartX = 0;
     let touchStartY = 0;
     let isSwiping = false;
-
     document.addEventListener('touchstart', (e) => {
       if (window.innerWidth > 768) return;
       const sidebar = document.getElementById('sidebar');
@@ -1398,7 +1320,6 @@ const App = (() => {
       if (!isOpen && touchStartX < 30) isSwiping = true;
       if (isOpen) isSwiping = true;
     }, { passive: true });
-
     document.addEventListener('touchmove', (e) => {
       if (!isSwiping || window.innerWidth > 768) return;
       const touchCurrentX = e.touches[0].clientX;
@@ -1411,26 +1332,22 @@ const App = (() => {
       if (!isOpen && deltaX > 50) { sidebar.classList.add('open'); isSwiping = false; }
       else if (isOpen && deltaX < -50) { sidebar.classList.remove('open'); isSwiping = false; }
     }, { passive: true });
-
     document.addEventListener('touchend', () => { isSwiping = false; }, { passive: true });
   }
-
   function cardClick(f) {
     setFilter(f);
     navigate('mylist');
   }
-
   return { navigate, toggleTheme, toggleSidebar, cardClick, selectActiveList, setActiveList: selectActiveList, setFilter, setNotifFilter, openAddProduct, saveProduct, toggleBought, duplicateProduct, deleteProduct, toggleExpand, startInlineEdit, cancelInlineEdit, saveInlineEdit, openNewList, createList, openEditList, saveListEdit, duplicateList, deleteList, copyDefaultListToMonth, openAddMarket, createMarket, openEditMarket, saveMarketEdit, deleteMarket, openAddCategory, createCategory, openEditCategory, saveCategoryEdit, deleteCategory, openBudgetEdit, saveBudget, renderMyList, renderProducts, renderCharts, renderNotifications, renderDefaultList, renderProductPriceChart, markRead, markAllRead, deleteNotification, clearNotifications, clearHistory, saveProfile, toggleSetting, logout, openExportModal, openExportSingleList, shareWhatsapp, shareEmail, openGmailCompose, copyListText, exportReport, renderAll, renderDashboard, renderLists, renderMarkets, renderCategories, renderBudget, renderHistory, renderProfile, toast, closeModal, openModal, triggerInstall, _init: init, _startRealtimeSync: startRealtimeSync, _stopRealtimeSync: stopRealtimeSync };
 })();
 window.App = App;
 document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()=>{ document.getElementById('loader')?.classList.add('hide'); }, 1500); });
 </script>
-
 <script>
 (function() {
   'use strict';
   
-  const ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b9eff'/%3E%3Cstop offset='1' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Cpath d='M120 160h260l-30 130c-4 18-20 30-38 30H170c-18 0-34-12-38-30l-20-110h-20c-8 0-15-7-15-15s7-15 15-15h40zM160 350c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27zm130 0c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27z' fill='white'/%3E%3C/svg%3E";
+  const ICON_PNG = "icone.png";
   
   try {
     const manifest = { 
@@ -1446,14 +1363,14 @@ document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()
       lang: "pt-BR", 
       dir: "ltr", 
       icons: [
-        { src: ICON_SVG, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-        { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "any" },
-        { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }
+        { src: ICON_PNG, sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: ICON_PNG, sizes: "512x512", type: "image/png", purpose: "any" },
+        { src: ICON_PNG, sizes: "512x512", type: "image/png", purpose: "maskable" }
       ], 
       categories: ["shopping", "productivity", "finance"], 
       shortcuts: [
-        { name: "Minha Lista", short_name: "Lista", description: "Abrir lista ativa", url: location.pathname + "#mylist", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }] },
-        { name: "Adicionar Produto", short_name: "Adicionar", description: "Adicionar novo produto", url: location.pathname + "#add", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }] }
+        { name: "Minha Lista", short_name: "Lista", description: "Abrir lista ativa", url: location.pathname + "#mylist", icons: [{ src: ICON_PNG, sizes: "192x192", type: "image/png" }] },
+        { name: "Adicionar Produto", short_name: "Adicionar", description: "Adicionar novo produto", url: location.pathname + "#add", icons: [{ src: ICON_PNG, sizes: "192x192", type: "image/png" }] }
       ] 
     };
     const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }); 
@@ -1463,7 +1380,7 @@ document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()
   } catch (e) { console.warn("[PWA] Falha ao gerar manifest:", e); }
   
   const swCode = `
-    const CACHE = 'mercado-pro-v7'; const ASSETS = ['./'];
+    const CACHE = 'mercado-pro-v8'; const ASSETS = ['./'];
     self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).catch(() => {}))); });
     self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
     self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; if (e.request.url.includes('googleapis.com') || e.request.url.includes('firebase')) return; e.respondWith(caches.match(e.request).then((cached) => { const network = fetch(e.request).then((res) => { if (res && res.status === 200 && res.type === 'basic') { const clone = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, clone)); } return res; }).catch(() => cached); return cached || network; })); });
@@ -1475,13 +1392,11 @@ document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()
       navigator.serviceWorker.register(swURL, { scope: "./" }).then(() => console.log("[PWA] Service Worker registrado ✅")).catch((err) => console.warn("[PWA] SW falhou:", err)); 
     } catch (e) { console.warn("[PWA] Erro ao criar SW Blob:", e); } 
   }
-  
   window.addEventListener("beforeinstallprompt", (e) => { 
     e.preventDefault(); 
     window.deferredPrompt = e; 
     console.log("[PWA] beforeinstallprompt capturado");
   });
-  
   window.addEventListener("appinstalled", () => { 
     console.log("[PWA] App instalado!"); 
     if (window.App && App.toast) App.toast("App instalado com sucesso!", "success"); 
