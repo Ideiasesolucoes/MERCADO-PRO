@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mercado Pro">
 <link rel="manifest" id="pwaManifest">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8eff'/%3E%3Cstop offset='1' stop-color='%2310d9a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8eff'/%3E%3Cstop offset='1' stop-color='%2310d9a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b9eff'/%3E%3Cstop offset='1' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Cpath d='M120 160h260l-30 130c-4 18-20 30-38 30H170c-18 0-34-12-38-30l-20-110h-20c-8 0-15-7-15-15s7-15 15-15h40zM160 350c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27zm130 0c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b9eff'/%3E%3Cstop offset='1' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Cpath d='M120 160h260l-30 130c-4 18-20 30-38 30H170c-18 0-34-12-38-30l-20-110h-20c-8 0-15-7-15-15s7-15 15-15h40zM160 350c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27zm130 0c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -128,19 +128,99 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .product-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .product-card.bought { border-left: 3px solid var(--green); opacity: 0.92; }
 .product-card.pending { border-left: 3px solid var(--orange); }
-.product-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; user-select: none; }
+
+/* CORREÇÃO DEFINITIVA DO ALINHAMENTO DOS CARDS */
+.product-row { 
+  display: grid; 
+  grid-template-columns: 28px 1fr auto 20px; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 14px 16px; 
+  cursor: pointer; 
+  user-select: none; 
+  min-height: 76px; /* Altura mínima exata para todos os cards */
+}
 .product-row:hover { background: var(--card-2); }
-.check-box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border-2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; flex-shrink: 0; }
+
+.check-box { 
+  width: 26px; 
+  height: 26px; 
+  border-radius: 8px; 
+  border: 2px solid var(--border-2); 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-size: 13px; 
+  color: transparent; 
+  flex-shrink: 0; 
+}
 .check-box.checked { background: var(--green); border-color: var(--green); color: white; }
-.product-icon-box { width: 42px; height: 42px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-.product-info { flex: 1; min-width: 0; }
-.product-name { font-size: 14px; font-weight: 600; white-space: normal; word-break: break-word; overflow: visible; text-overflow: clip; line-height: 1.3; }
-.product-meta { font-size: 11.5px; color: var(--text-2); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; }
-.product-values { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+
+.product-info { 
+  min-width: 0; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  gap: 4px; 
+}
+
+.product-name { 
+  font-size: 14.5px; 
+  font-weight: 600; 
+  line-height: 1.2; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+}
+
+.product-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+/* A variação de preço agora fica aqui dentro, na mesma linha, sem quebrar o card */
+.price-change { 
+  font-size: 10.5px; 
+  font-weight: 700; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 3px; 
+  margin-left: 4px;
+  background: var(--card-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.price-change.up { color: var(--red); background: rgba(255,84,112,0.1); }
+.price-change.down { color: var(--green); background: rgba(16,217,160,0.1); }
+
+.product-values { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: flex-end; 
+  justify-content: center; 
+  gap: 2px; 
+  flex-shrink: 0; 
+  min-width: 70px; 
+}
 .product-total { font-size: 15px; font-weight: 700; }
 .product-unit { font-size: 11px; color: var(--text-2); }
-.product-chevron { color: var(--text-3); transition: transform 0.3s; font-size: 12px; }
+
+.product-chevron { 
+  color: var(--text-3); 
+  transition: transform 0.3s; 
+  font-size: 12px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
 .product-card.expanded .product-chevron { transform: rotate(180deg); }
+/* FIM DA CORREÇÃO */
+
 .product-expansion { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; border-top: 1px solid transparent; }
 .product-card.expanded .product-expansion { max-height: 1200px; border-top-color: var(--border); padding: 16px; background: var(--card-2); }
 .expansion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -278,12 +358,16 @@ tbody tr:hover { background: var(--card-2); }
 .mini-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); color: var(--text-2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 .mini-btn:hover { color: var(--text); border-color: var(--accent); }
 .mini-btn.danger:hover { color: var(--red); border-color: var(--red); }
-.export-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
-.export-option { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 14px; cursor: pointer; text-align: center; }
-.export-option:hover { border-color: var(--accent); }
-.export-option i { font-size: 22px; margin-bottom: 8px; display: block; }
-.export-option .lbl { font-size: 12.5px; font-weight: 700; }
-.export-option .sub { font-size: 10.5px; color: var(--text-2); margin-top: 2px; }
+.export-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.export-option { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 18px 14px; cursor: pointer; text-align: center; transition: all 0.2s; }
+.export-option:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.export-option i { font-size: 28px; margin-bottom: 10px; display: block; }
+.export-option .lbl { font-size: 13.5px; font-weight: 700; }
+.export-option .sub { font-size: 11px; color: var(--text-2); margin-top: 3px; }
+.export-option.wa { border-color: rgba(37,211,102,0.3); } .export-option.wa i { color: #25d366; } .export-option.wa:hover { border-color: #25d366; }
+.export-option.pdf { border-color: rgba(255,84,112,0.3); } .export-option.pdf i { color: #ff5470; } .export-option.pdf:hover { border-color: #ff5470; }
+.export-option.email { border-color: rgba(155,107,255,0.3); } .export-option.email i { color: #9b6bff; } .export-option.email:hover { border-color: #9b6bff; }
+.export-option.copy { border-color: rgba(79,142,255,0.3); } .export-option.copy i { color: #4f8eff; } .export-option.copy:hover { border-color: #4f8eff; }
 .mobile-toggle { display: none; }
 .mobile-menu { display: none; }
 @media (max-width: 768px) {
@@ -314,10 +398,6 @@ tbody tr:hover { background: var(--card-2); }
 .text-accent { color: var(--accent) !important; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-.price-change { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; margin-top: 4px; }
-.price-change.up { color: var(--red); }
-.price-change.down { color: var(--green); }
-.price-change.neutral { color: var(--text-3); }
 .price-history-list { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 8px; }
 .price-history-item { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-2); padding: 4px 0; }
 .price-history-item strong { color: var(--text); }
@@ -351,7 +431,6 @@ tbody tr:hover { background: var(--card-2); }
     <div class="nav-item" data-page="mylist" onclick="App.navigate('mylist')"><i class="fas fa-list-check nav-icon"></i> Minha Lista</div>
     <div class="nav-item" data-page="defaultlist" onclick="App.navigate('defaultlist')"><i class="fas fa-star nav-icon"></i> Lista Padrão</div>
     <div class="nav-item" data-page="lists" onclick="App.navigate('lists')"><i class="fas fa-calendar-days nav-icon"></i> Listas Mensais</div>
-    <div class="nav-item" data-page="products" onclick="App.navigate('products')"><i class="fas fa-box nav-icon"></i> Produtos</div>
     <div class="nav-item" data-page="markets" onclick="App.navigate('markets')"><i class="fas fa-store nav-icon"></i> Mercados</div>
     <div class="nav-item" data-page="categories" onclick="App.navigate('categories')"><i class="fas fa-tags nav-icon"></i> Categorias</div>
     <div class="nav-item" data-page="budget" onclick="App.navigate('budget')"><i class="fas fa-wallet nav-icon"></i> Orçamento</div>
@@ -360,6 +439,7 @@ tbody tr:hover { background: var(--card-2); }
     <div class="nav-item" data-page="history" onclick="App.navigate('history')"><i class="fas fa-clock-rotate-left nav-icon"></i> Histórico</div>
     <div class="nav-item" data-page="notifications" onclick="App.navigate('notifications')"><i class="fas fa-bell nav-icon"></i> Notificações <span class="nav-badge" id="notifBadge" style="display:none">0</span></div>
     <div class="nav-item" data-page="settings" onclick="App.navigate('settings')"><i class="fas fa-gear nav-icon"></i> Configurações</div>
+    <div class="nav-item" data-page="download" onclick="App.triggerInstall()"><i class="fas fa-download nav-icon"></i> Download</div>
   </nav>
   <div class="sidebar-footer"><div class="user-mini" onclick="App.navigate('settings')"><div class="avatar" id="userAvatarMini">U</div><div style="flex:1;min-width:0;"><div class="user-name" id="userNameMini">Usuário</div><div class="user-email" id="userEmailMini">usuario@email.com</div></div></div></div>
 </aside>
@@ -396,9 +476,6 @@ tbody tr:hover { background: var(--card-2); }
         <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
         <div class="progress-legend"><span><span class="legend-dot green"></span> <span id="progressBought">R$ 0,00 comprado</span></span><span><span class="legend-dot orange"></span> <span id="progressRemaining">R$ 0,00 restante</span></span></div>
       </div>
-      <div class="section-header"><div><div class="section-title">Lista Atual</div><div class="section-sub" id="currentListLabel">—</div></div><button class="btn btn-primary" onclick="App.openAddProduct()"><i class="fas fa-plus"></i> Adicionar</button></div>
-      <div class="product-list" id="dashList"></div>
-      <div id="dashEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-shopping-basket"></i></div><div class="empty-title">Sua lista está vazia</div><div class="empty-text">Comece adicionando produtos para acompanhar suas compras.</div><button class="btn btn-primary" onclick="App.openAddProduct()"><i class="fas fa-plus"></i> Adicionar primeiro produto</button></div>
     </div>
 
     <div class="page" id="page-mylist">
@@ -469,8 +546,8 @@ tbody tr:hover { background: var(--card-2); }
     <div class="page" id="page-reports">
       <div class="section-header"><div><div class="section-title">Relatórios</div><div class="section-sub">Exporte e compartilhe</div></div><button class="btn btn-primary" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar Lista</button></div>
       <div class="table-container" style="padding:6px;">
-        <div style="padding:14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><div style="font-weight:700;font-size:14px;"><i class="fas fa-file-lines text-accent"></i> Relatório Mensal</div><div class="section-sub">Produtos e totais da lista atual</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" onclick="App.exportReport('csv')"><i class="fas fa-file-csv"></i> CSV</button><button class="btn btn-ghost btn-sm" onclick="App.exportReport('xlsx')"><i class="fas fa-file-excel"></i> Excel</button><button class="btn btn-primary btn-sm" onclick="App.exportReport('pdf')"><i class="fas fa-file-pdf"></i> PDF</button></div></div>
-        <div style="padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><div style="font-weight:700;font-size:14px;"><i class="fas fa-share-nodes text-accent"></i> Compartilhar</div><div class="section-sub">WhatsApp / E-mail</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" onclick="App.shareWhatsapp()"><i class="fab fa-whatsapp"></i> WhatsApp</button><button class="btn btn-ghost btn-sm" onclick="App.shareEmail()"><i class="fas fa-envelope"></i> E-mail</button></div></div>
+        <div style="padding:14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><div style="font-weight:700;font-size:14px;"><i class="fas fa-file-lines text-accent"></i> Relatório Mensal</div><div class="section-sub">Produtos e totais da lista atual</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" onclick="App.exportReport('pdf')"><i class="fas fa-file-pdf"></i> PDF</button><button class="btn btn-ghost btn-sm" onclick="App.shareWhatsapp()"><i class="fab fa-whatsapp"></i> WhatsApp</button></div></div>
+        <div style="padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><div style="font-weight:700;font-size:14px;"><i class="fas fa-share-nodes text-accent"></i> Compartilhar</div><div class="section-sub">WhatsApp / E-mail / Copiar</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-ghost btn-sm" onclick="App.shareEmail()"><i class="fas fa-envelope"></i> E-mail</button><button class="btn btn-ghost btn-sm" onclick="App.copyListText()"><i class="fas fa-copy"></i> Copiar</button></div></div>
       </div>
     </div>
 
@@ -519,7 +596,7 @@ tbody tr:hover { background: var(--card-2); }
               <div class="about-row"><div class="about-row-icon copyright"><i class="fas fa-copyright"></i></div><div class="about-row-content"><div class="about-row-label">© Copyright</div><div class="about-row-value">N.L.R.F</div></div></div>
               <div class="about-row"><div class="about-row-icon dev"><i class="fas fa-code"></i></div><div class="about-row-content"><div class="about-row-label">Desenvolvedor</div><div class="about-row-value">N.L.R.F</div></div></div>
               <div class="about-row"><div class="about-row-icon contact"><i class="fas fa-envelope"></i></div><div class="about-row-content"><div class="about-row-label">Contato</div><div class="about-row-value"><span class="email-link" onclick="App.openGmailCompose('ideiasesolucoes.nlrf@gmail.com','Contato Mercado Pro','')">ideiasesolucoes.nlrf@gmail.com</span></div></div></div>
-              <div class="about-row"><div class="about-row-icon version"><i class="fas fa-tag"></i></div><div class="about-row-content"><div class="about-row-label">Versão</div><div class="about-row-value highlight">Versão 4.0 | 2026</div></div></div>
+              <div class="about-row"><div class="about-row-icon version"><i class="fas fa-tag"></i></div><div class="about-row-content"><div class="about-row-label">Versão</div><div class="about-row-value highlight">Versão 4.4 | 2026</div></div></div>
             </div>
             <div class="about-footer"><div class="about-footer-badge"><i class="fas fa-check-circle"></i> Produto Comercial</div><div class="about-copyright-text">© N.L.R.F · Todos os Direitos Reservados</div></div>
           </div>
@@ -652,7 +729,7 @@ const App = (() => {
     document.querySelectorAll('.mobile-menu-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
     document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
     const el = document.getElementById('page-'+page); if (el) el.classList.add('active');
-    const titles = { dashboard:['Início','Visão geral das compras'], mylist:['Minha Lista','Lista de compras ativa'], lists:['Listas','Todas as listas criadas'], defaultlist:['Lista Padrão','Modelo para todos os meses'], products:['Produtos','Todos os produtos'], markets:['Mercados','Supermercados'], categories:['Categorias','Categorias de produtos'], budget:['Orçamento','Controle financeiro'], charts:['Gráficos','Análises e estatísticas'], reports:['Relatórios','Exportar e compartilhar'], history:['Histórico','Registro de atividades'], notifications:['Notificações','Centro de atividades'], settings:['Configurações','Personalize o app'] };
+    const titles = { dashboard:['Início','Visão geral das compras'], mylist:['Minha Lista','Lista de compras ativa'], lists:['Listas','Todas as listas criadas'], defaultlist:['Lista Padrão','Modelo para todos os meses'], products:['Produtos','Todos os produtos'], markets:['Mercados','Supermercados'], categories:['Categorias','Categorias de produtos'], budget:['Orçamento','Controle financeiro'], charts:['Gráficos','Análises e estatísticas'], reports:['Relatórios','Exportar e compartilhar'], history:['Histórico','Registro de atividades'], notifications:['Notificações','Centro de atividades'], settings:['Configurações','Personalize o app'], download:['Download','Instale o Mercado Pro'] };
     const t = titles[page]||['',''];
     document.getElementById('pageTitle').textContent = t[0]; document.getElementById('pageSub').textContent = t[1];
     renderPage(page); document.getElementById('sidebar').classList.remove('open'); window.scrollTo({ top:0, behavior:'smooth' });
@@ -669,9 +746,7 @@ const App = (() => {
     document.getElementById('dashTotal').textContent = formatCents(t.totalCents); document.getElementById('dashComprado').textContent = formatCents(t.boughtCents); document.getElementById('dashPendente').textContent = formatCents(t.pendingCents); document.getElementById('dashQtd').textContent = t.qtdTotal;
     document.getElementById('dashTotalSub').textContent = products.length===0?'Nenhum produto':`${products.length} ${products.length===1?'produto':'produtos'}`; document.getElementById('dashCompradoSub').textContent = `${t.qtdComprado} ${t.qtdComprado===1?'item':'itens'}`; document.getElementById('dashPendenteSub').textContent = `${t.qtdPendente} ${t.qtdPendente===1?'item':'itens'}`; document.getElementById('dashQtdSub').textContent = `${t.qtdComprado} comprados / ${t.qtdPendente} pendentes`;
     const pct = t.totalCents>0?Math.round((t.boughtCents/t.totalCents)*100):0; document.getElementById('progressPct').textContent = pct+'%'; document.getElementById('progressFill').style.width = pct+'%'; document.getElementById('progressBought').textContent = formatCents(t.boughtCents)+' comprado'; document.getElementById('progressRemaining').textContent = formatCents(t.pendingCents)+' restante';
-    const lbl = getListLabel(list); document.getElementById('progressListLabel').textContent = lbl; document.getElementById('currentListLabel').textContent = lbl;
-    const el = document.getElementById('dashList'); const empty = document.getElementById('dashEmpty');
-    if (products.length===0) { el.innerHTML=''; empty.classList.remove('hidden'); } else { empty.classList.add('hidden'); const sorted = [...products].sort((a,b)=>a.bought-b.bought).slice(0,10); el.innerHTML = sorted.map(p=>productCardHtml(p)).join(''); }
+    const lbl = getListLabel(list); document.getElementById('progressListLabel').textContent = lbl;
   }
 
   function renderDefaultList() {
@@ -694,18 +769,25 @@ const App = (() => {
 
   function productCardHtml(p, isDefault=false) {
     const cat = getCategory(p.categoryId); const mk = getMarket(p.marketId); const totalCents = toCents(p.unitPrice)*(Number(p.quantity)||0);
-    const isExp = expandedProductId===p.id; const isEdit = editingInlineId===p.id; const icon = cat.icon?.startsWith('fa-') ? `fas ${cat.icon}` : 'fas fa-box';
+    const isExp = expandedProductId===p.id; const isEdit = editingInlineId===p.id;
+    
     let priceChangeHtml = '';
     if (p.priceHistory && p.priceHistory.length > 0) {
       const last = p.priceHistory[p.priceHistory.length - 1]; const diff = p.unitPrice - last.oldPrice;
-      if (diff > 0.001) { const pct = ((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<div class="price-change up"><i class="fas fa-arrow-up"></i> ${pct}% (${formatMoney(diff)})</div>`; } 
-      else if (diff < -0.001) { const pct = Math.abs((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<div class="price-change down"><i class="fas fa-arrow-down"></i> ${pct}% (${formatMoney(Math.abs(diff))})</div>`; }
+      if (diff > 0.001) { const pct = ((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<span class="price-change up"><i class="fas fa-arrow-up"></i> ${pct}% (${formatMoney(diff)})</span>`; } 
+      else if (diff < -0.001) { const pct = Math.abs((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<span class="price-change down"><i class="fas fa-arrow-down"></i> ${pct}% (${formatMoney(Math.abs(diff))})</span>`; }
     }
+
     return `<div class="product-card ${p.bought?'bought':'pending'} ${isExp?'expanded':''}" data-id="${p.id}">
       <div class="product-row" onclick="App.toggleExpand('${p.id}', event)">
         <div class="check-box ${p.bought?'checked':''}" onclick="event.stopPropagation(); App.toggleBought('${p.id}')"><i class="fas fa-check"></i></div>
-        <div class="product-icon-box"><i class="${icon}"></i></div>
-        <div class="product-info"><div class="product-name">${escapeHtml(p.name)}</div><div class="product-meta"><span>${escapeHtml(cat.name)}</span><span>·</span><span>${p.quantity} ${escapeHtml(p.unit||'un')}</span></div>${priceChangeHtml}</div>
+        <div class="product-info">
+          <div class="product-name">${escapeHtml(p.name)}</div>
+          <div class="product-meta-row">
+            <span>${escapeHtml(cat.name)} · ${p.quantity} ${escapeHtml(p.unit||'un')}</span>
+            ${priceChangeHtml}
+          </div>
+        </div>
         <div class="product-values"><div class="product-total">${formatCents(totalCents)}</div><div class="product-unit">${formatMoney(p.unitPrice)}</div></div>
         <div class="product-chevron"><i class="fas fa-chevron-down"></i></div>
       </div>
@@ -966,19 +1048,125 @@ const App = (() => {
   function toggleSetting(key) { if (key==='notifications') { state.settings.notifications = !state.settings.notifications; document.getElementById('notifSwitch').classList.toggle('on', state.settings.notifications); } else if (key==='budgetAlerts') { state.settings.budgetAlerts = !state.settings.budgetAlerts; document.getElementById('budgetAlertSwitch').classList.toggle('on', state.settings.budgetAlerts); } saveState(); }
   function logout() { if (!confirm('Sair da conta?')) return; try { stopRealtimeSync(); DataLayer.save(state); if (window.fbSignOut && window.fbAuth) { window.fbSignOut(window.fbAuth).catch(e => console.error('Erro signOut:', e)); } } catch(e) { console.error(e); } currentUser = null; state.settings.userName = ''; state.settings.userWhatsapp = ''; state.settings.userEmail = ''; localStorage.removeItem('mp_logged_in'); document.getElementById('loginScreen').style.display = 'flex'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide'); }
 
-  function openExportModal() { const l = getActiveList(); openModal(`<div class="modal-header"><div class="modal-title">Exportar / Compartilhar</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><p style="font-size:12.5px;color:var(--text-2);margin-bottom:14px;">Lista: <strong>${escapeHtml(getListLabel(l))}</strong></p><div class="export-options"><div class="export-option" onclick="App.exportReport('pdf');App.closeModal()"><i class="fas fa-file-pdf" style="color:#ff5470;"></i><div class="lbl">PDF</div><div class="sub">Relatório</div></div><div class="export-option" onclick="App.exportReport('xlsx');App.closeModal()"><i class="fas fa-file-excel" style="color:#10d9a0;"></i><div class="lbl">Excel</div><div class="sub">Planilha</div></div><div class="export-option" onclick="App.exportReport('csv');App.closeModal()"><i class="fas fa-file-csv" style="color:#4f8eff;"></i><div class="lbl">CSV</div><div class="sub">Texto</div></div><div class="export-option" onclick="App.shareWhatsapp();App.closeModal()"><i class="fab fa-whatsapp" style="color:#25d366;"></i><div class="lbl">WhatsApp</div><div class="sub">Compartilhar</div></div><div class="export-option" onclick="App.shareEmail();App.closeModal()"><i class="fas fa-envelope" style="color:#9b6bff;"></i><div class="lbl">E-mail</div><div class="sub">Enviar</div></div></div></div>`); }
+  function openExportModal() {
+    const l = getActiveList();
+    openModal(`<div class="modal-header"><div class="modal-title">Exportar / Compartilhar</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><p style="font-size:12.5px;color:var(--text-2);margin-bottom:14px;">Lista: <strong>${escapeHtml(getListLabel(l))}</strong></p><div class="export-options">
+      <div class="export-option wa" onclick="App.shareWhatsapp();App.closeModal()"><i class="fab fa-whatsapp"></i><div class="lbl">WhatsApp</div><div class="sub">Compartilhar lista</div></div>
+      <div class="export-option pdf" onclick="App.exportReport('pdf');App.closeModal()"><i class="fas fa-file-pdf"></i><div class="lbl">Baixar PDF</div><div class="sub">Documento A4</div></div>
+      <div class="export-option email" onclick="App.shareEmail();App.closeModal()"><i class="fas fa-envelope"></i><div class="lbl">E-mail / Gmail</div><div class="sub">Enviar por e-mail</div></div>
+      <div class="export-option copy" onclick="App.copyListText();App.closeModal()"><i class="fas fa-copy"></i><div class="lbl">Copiar Texto</div><div class="sub">Área de transferência</div></div>
+    </div></div>`);
+  }
   function openExportSingleList(id) { const saved = state.activeListId; state.activeListId = id; openExportModal(); state.activeListId = saved; }
-  function buildListText(listId) { const l = state.lists.find(x=>x.id===listId)||getActiveList(); const products = getListProducts(l.id); const t = calcTotals(products); let s = `🛒 Mercado Pro - ${getListLabel(l)}\n\n`; products.forEach(p => { s += `${p.bought?'✅':'⬜'} ${p.name} (${p.quantity} ${p.unit||'un'}) - ${formatMoney(p.unitPrice)} - ${formatCents(toCents(p.unitPrice)*(Number(p.quantity)||0))}\n`; }); s += `\n📊 Total: ${formatCents(t.totalCents)}\n✅ Comprado: ${formatCents(t.boughtCents)}\n⏳ Pendente: ${formatCents(t.pendingCents)}\n`; return s; }
-  function shareWhatsapp() { const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning'); const txt = encodeURIComponent(buildListText(l.id)); window.open('https://wa.me/?text='+txt, '_blank'); }
-  async function shareEmail() { const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning'); const subject = 'Lista - ' + getListLabel(l); const body = buildListText(l.id); if (navigator.share) { try { await navigator.share({ title: subject, text: body }); toast('Compartilhado!', 'success'); return; } catch (err) { if (err.name === 'AbortError') return; } } window.open(`https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank'); toast('Abrindo Gmail...', 'success'); }
-  async function openGmailCompose(to, subject, body) { if (navigator.share) { try { await navigator.share({ title: subject || 'Mercado Pro', text: body || '', url: to ? `mailto:${to}` : undefined }); toast('Compartilhado!', 'success'); return; } catch (err) { if (err.name === 'AbortError') return; } } window.open(`https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank'); toast('Abrindo Gmail...', 'success'); }
+  
+  function buildListText(listId) {
+    const l = state.lists.find(x=>x.id===listId)||getActiveList();
+    const products = getListProducts(l.id);
+    const t = calcTotals(products);
+    let s = `🛒 *MERCADO PRO - COMPRAS INTELIGENTES*\n`;
+    s += `📋 *Lista:* ${getListLabel(l)}\n\n`;
+    products.forEach(p => {
+      s += `${p.bought ? '✅' : '⬜'} ${p.name}\n`;
+      s += `   Qtd: ${p.quantity} ${p.unit || 'un'} | Unit: ${formatMoney(p.unitPrice)} | Total: ${formatCents(toCents(p.unitPrice) * (Number(p.quantity) || 0))}\n`;
+    });
+    s += `\n📊 *RESUMO FINANCEIRO*\n`;
+    s += `💰 Total Geral: ${formatCents(t.totalCents)}\n`;
+    s += `✅ Já Comprado: ${formatCents(t.boughtCents)}\n`;
+    s += `⏳ Pendente: ${formatCents(t.pendingCents)}\n`;
+    s += `\n_Gerado por Mercado Pro_`;
+    return s;
+  }
+
+  function shareWhatsapp() {
+    const l = getActiveList();
+    if (!l) return toast('Crie uma lista primeiro', 'warning');
+    const txt = encodeURIComponent(buildListText(l.id));
+    window.open('https://wa.me/?text=' + txt, '_blank');
+  }
+
+  async function shareEmail() {
+    const l = getActiveList();
+    if (!l) return toast('Crie uma lista primeiro', 'warning');
+    const subject = 'Lista - ' + getListLabel(l);
+    const body = buildListText(l.id);
+    if (navigator.share) {
+      try { await navigator.share({ title: subject, text: body }); toast('Compartilhado!', 'success'); return; } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
+    toast('Abrindo Gmail...', 'success');
+  }
+
+  async function openGmailCompose(to, subject, body) {
+    if (navigator.share) {
+      try { await navigator.share({ title: subject || 'Mercado Pro', text: body || '', url: to ? `mailto:${to}` : undefined }); toast('Compartilhado!', 'success'); return; } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&tf=1&authuser=0&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
+    toast('Abrindo Gmail...', 'success');
+  }
+
+  async function copyListText() {
+    const l = getActiveList();
+    if (!l) return toast('Crie uma lista primeiro', 'warning');
+    const text = buildListText(l.id);
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); } 
+      else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      toast('Lista copiada com sucesso!', 'success');
+    } catch (e) { toast('Erro ao copiar. Tente novamente.', 'error'); }
+  }
+
   function exportReport(fmt) {
     const l = getActiveList(); if (!l) return toast('Crie uma lista primeiro','warning'); const products = getActiveProducts(); const t = calcTotals(products);
     const rows = products.map(p => { const cat = getCategory(p.categoryId), mk = getMarket(p.marketId); return [p.name, cat.name, mk.name, p.quantity, p.unit||'un', p.unitPrice.toFixed(2), (p.unitPrice*p.quantity).toFixed(2), p.bought?'Sim':'Não', formatDateShort(p.createdAt)]; });
     const headers = ['Produto','Categoria','Mercado','Qtd','Unidade','Preço Unit.','Total','Comprado','Data']; const fileName = `mercado_pro_${l.year}_${String(l.month+1).padStart(2,'0')}_${l.name.replace(/\s+/g,'_')}`;
     if (fmt==='csv') { const csv = [headers.join(';')].concat(rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';'))).join('\n'); const blob = new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8;' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName+'.csv'; a.click(); toast('CSV exportado','success'); } 
     else if (fmt==='xlsx') { try { const wb = XLSX.utils.book_new(); const wsData = [headers].concat(rows); wsData.push([]); wsData.push(['','','','','','Total Geral', t.totalCents/100]); wsData.push(['','','','','','Comprado', t.boughtCents/100]); wsData.push(['','','','','','Pendente', t.pendingCents/100]); const ws = XLSX.utils.aoa_to_sheet(wsData); XLSX.utils.book_append_sheet(wb, ws, 'Lista'); XLSX.writeFile(wb, fileName+'.xlsx'); toast('Excel exportado','success'); } catch(e) { toast('Erro ao exportar Excel','error'); } } 
-    else if (fmt==='pdf') { try { const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit:'mm', format:'a4' }); doc.setFontSize(16); doc.setTextColor(79,142,255); doc.text('Mercado Pro', 14, 18); doc.setFontSize(10); doc.setTextColor(120,120,120); doc.text(getListLabel(l), 14, 24); doc.text('Gerado em: '+new Date().toLocaleString('pt-BR'), 14, 29); doc.autoTable({ startY: 35, head: [headers], body: rows, theme: 'striped', headStyles: { fillColor: [79,142,255], textColor: 255, fontSize: 8 }, bodyStyles: { fontSize: 7.5 }, alternateRowStyles: { fillColor: [245,248,255] } }); const finalY = doc.lastAutoTable.finalY + 8; doc.setFontSize(11); doc.setTextColor(16,217,160); doc.text(`Total: R$ ${(t.totalCents/100).toFixed(2)}  |  Comprado: R$ ${(t.boughtCents/100).toFixed(2)}  |  Pendente: R$ ${(t.pendingCents/100).toFixed(2)}`, 14, finalY); doc.save(fileName+'.pdf'); toast('PDF exportado','success'); } catch(e) { console.error(e); toast('Erro ao gerar PDF','error'); } }
+    else if (fmt==='pdf') { 
+      try { 
+        const { jsPDF } = window.jspdf; 
+        const doc = new jsPDF({ unit:'mm', format:'a4' }); 
+        doc.setFontSize(18); 
+        doc.setTextColor(79,142,255); 
+        doc.text('Mercado Pro', 14, 20); 
+        doc.setFontSize(11); 
+        doc.setTextColor(100,100,100); 
+        doc.text(getListLabel(l), 14, 28); 
+        doc.setFontSize(9);
+        doc.text('Gerado em: '+new Date().toLocaleString('pt-BR'), 14, 34); 
+        
+        doc.autoTable({ 
+          startY: 40, 
+          head: [headers], 
+          body: rows, 
+          theme: 'striped', 
+          headStyles: { fillColor: [79,142,255], textColor: 255, fontSize: 9, fontStyle: 'bold' }, 
+          bodyStyles: { fontSize: 8 }, 
+          alternateRowStyles: { fillColor: [245,248,255] },
+          margin: { top: 40, left: 14, right: 14, bottom: 20 },
+          didDrawPage: function (data) {
+            let str = "Página " + doc.internal.getNumberOfPages();
+            doc.setFontSize(8);
+            doc.setTextColor(150);
+            doc.text(str, data.settings.margin.left, doc.internal.pageSize.height - 10);
+          }
+        }); 
+        
+        const finalY = doc.lastAutoTable.finalY + 10; 
+        doc.setFontSize(10); 
+        doc.setTextColor(16,217,160); 
+        doc.text(`Total: R$ ${(t.totalCents/100).toFixed(2)}  |  Comprado: R$ ${(t.boughtCents/100).toFixed(2)}  |  Pendente: R$ ${(t.pendingCents/100).toFixed(2)}`, 14, finalY); 
+        doc.save(fileName+'.pdf'); 
+        toast('PDF exportado com sucesso!','success'); 
+      } catch(e) { 
+        console.error(e); 
+        toast('Erro ao gerar PDF','error'); 
+      } 
+    }
   }
 
   function initAuthUI() {
@@ -1008,6 +1196,23 @@ const App = (() => {
     }, 100);
   }
 
+  function triggerInstall() {
+    if (window.deferredPrompt) {
+      window.deferredPrompt.prompt();
+      window.deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') toast('Instalando Mercado Pro...', 'success');
+        else toast('Instalação cancelada', 'info');
+        window.deferredPrompt = null;
+      });
+    } else if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      toast('O aplicativo já está instalado!', 'success');
+    } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      alert("Para instalar no iPhone/iPad:\n\n1) Toque no botão Compartilhar (quadrado com seta ↑) na barra do Safari\n2) Role e toque em 'Adicionar à Tela de Início'\n3) Confirme tocando em 'Adicionar'\n\nPronto! O Mercado Pro ficará na sua tela inicial.");
+    } else {
+      toast('Instalação não suportada neste navegador', 'warning');
+    }
+  }
+
   function init() { 
     loadState(); 
     applyTheme(); 
@@ -1016,64 +1221,43 @@ const App = (() => {
     document.querySelectorAll('.nav-item').forEach(item => { item.addEventListener('click', function(e) { const page = this.getAttribute('data-page'); if (page) { e.preventDefault(); navigate(page); } }); }); 
     setInterval(()=>{ if (currentPage==='charts') renderCharts(); }, 60000); 
 
-    // LÓGICA DE SWIPE (Gesto) para abrir/fechar o menu lateral no celular
     let touchStartX = 0;
     let touchStartY = 0;
     let isSwiping = false;
 
     document.addEventListener('touchstart', (e) => {
-      if (window.innerWidth > 768) return; // Só funciona no mobile
+      if (window.innerWidth > 768) return;
       const sidebar = document.getElementById('sidebar');
       const isOpen = sidebar.classList.contains('open');
-      
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
       isSwiping = false;
-
-      // Detecta se o toque começou na borda esquerda (até 30px) para abrir
-      if (!isOpen && touchStartX < 30) {
-        isSwiping = true;
-      }
-      // Detecta se o toque começou em qualquer lugar do menu aberto para fechar
-      if (isOpen) {
-        isSwiping = true;
-      }
+      if (!isOpen && touchStartX < 30) isSwiping = true;
+      if (isOpen) isSwiping = true;
     }, { passive: true });
 
     document.addEventListener('touchmove', (e) => {
       if (!isSwiping || window.innerWidth > 768) return;
-      
       const touchCurrentX = e.touches[0].clientX;
       const touchCurrentY = e.touches[0].clientY;
       const deltaX = touchCurrentX - touchStartX;
       const deltaY = touchCurrentY - touchStartY;
       const sidebar = document.getElementById('sidebar');
       const isOpen = sidebar.classList.contains('open');
-
-      // Ignora se o movimento vertical for maior que o horizontal (para não travar a rolagem)
-      if (Math.abs(deltaY) > Math.abs(deltaX)) {
-        isSwiping = false;
-        return;
-      }
-
-      // Abrir menu (movimento para a direita a partir da borda esquerda)
-      if (!isOpen && deltaX > 50) {
-        sidebar.classList.add('open');
-        isSwiping = false;
-      }
-      // Fechar menu (movimento para a esquerda estando aberto)
-      else if (isOpen && deltaX < -50) {
-        sidebar.classList.remove('open');
-        isSwiping = false;
-      }
+      if (Math.abs(deltaY) > Math.abs(deltaX)) { isSwiping = false; return; }
+      if (!isOpen && deltaX > 50) { sidebar.classList.add('open'); isSwiping = false; }
+      else if (isOpen && deltaX < -50) { sidebar.classList.remove('open'); isSwiping = false; }
     }, { passive: true });
 
-    document.addEventListener('touchend', () => {
-      isSwiping = false;
-    }, { passive: true });
+    document.addEventListener('touchend', () => { isSwiping = false; }, { passive: true });
   }
 
-  return { navigate, toggleTheme, toggleSidebar, cardClick: (f)=>setFilter(f), selectActiveList, setActiveList: selectActiveList, setFilter, setNotifFilter, openAddProduct, saveProduct, toggleBought, duplicateProduct, deleteProduct, toggleExpand, startInlineEdit, cancelInlineEdit, saveInlineEdit, openNewList, createList, openEditList, saveListEdit, duplicateList, deleteList, copyDefaultListToMonth, openAddMarket, createMarket, openEditMarket, saveMarketEdit, deleteMarket, openAddCategory, createCategory, openEditCategory, saveCategoryEdit, deleteCategory, openBudgetEdit, saveBudget, renderMyList, renderProducts, renderCharts, renderNotifications, renderDefaultList, renderProductPriceChart, markRead, markAllRead, deleteNotification, clearNotifications, clearHistory, saveProfile, toggleSetting, logout, openExportModal, openExportSingleList, shareWhatsapp, shareEmail, openGmailCompose, exportReport, renderAll, renderDashboard, renderLists, renderMarkets, renderCategories, renderBudget, renderHistory, renderProfile, toast, closeModal, openModal, _init: init, _startRealtimeSync: startRealtimeSync, _stopRealtimeSync: stopRealtimeSync };
+  function cardClick(f) {
+    setFilter(f);
+    navigate('mylist');
+  }
+
+  return { navigate, toggleTheme, toggleSidebar, cardClick, selectActiveList, setActiveList: selectActiveList, setFilter, setNotifFilter, openAddProduct, saveProduct, toggleBought, duplicateProduct, deleteProduct, toggleExpand, startInlineEdit, cancelInlineEdit, saveInlineEdit, openNewList, createList, openEditList, saveListEdit, duplicateList, deleteList, copyDefaultListToMonth, openAddMarket, createMarket, openEditMarket, saveMarketEdit, deleteMarket, openAddCategory, createCategory, openEditCategory, saveCategoryEdit, deleteCategory, openBudgetEdit, saveBudget, renderMyList, renderProducts, renderCharts, renderNotifications, renderDefaultList, renderProductPriceChart, markRead, markAllRead, deleteNotification, clearNotifications, clearHistory, saveProfile, toggleSetting, logout, openExportModal, openExportSingleList, shareWhatsapp, shareEmail, openGmailCompose, copyListText, exportReport, renderAll, renderDashboard, renderLists, renderMarkets, renderCategories, renderBudget, renderHistory, renderProfile, toast, closeModal, openModal, triggerInstall, _init: init, _startRealtimeSync: startRealtimeSync, _stopRealtimeSync: stopRealtimeSync };
 })();
 window.App = App;
 document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()=>{ document.getElementById('loader')?.classList.add('hide'); }, 1500); });
@@ -1082,25 +1266,63 @@ document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()
 <script>
 (function() {
   'use strict';
-  const ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8eff'/%3E%3Cstop offset='1' stop-color='%2310d9a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Ctext x='256' y='330' font-size='260' text-anchor='middle' fill='white' font-family='Arial'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E";
+  
+  const ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b9eff'/%3E%3Cstop offset='1' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Cpath d='M120 160h260l-30 130c-4 18-20 30-38 30H170c-18 0-34-12-38-30l-20-110h-20c-8 0-15-7-15-15s7-15 15-15h40zM160 350c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27zm130 0c-15 0-27 12-27 27s12 27 27 27 27-12 27-27-12-27-27-27z' fill='white'/%3E%3C/svg%3E";
+  
   try {
-    const manifest = { name: "Mercado Pro - Compras Inteligentes", short_name: "Mercado Pro", description: "Gerencie suas listas de compras de forma inteligente.", start_url: location.pathname + location.search, scope: "./", display: "standalone", orientation: "portrait", background_color: "#080b14", theme_color: "#080b14", lang: "pt-BR", dir: "ltr", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml", purpose: "any" },{ src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "any" },{ src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }], categories: ["shopping", "productivity", "finance"], shortcuts: [{ name: "Minha Lista", short_name: "Lista", description: "Abrir lista ativa", url: location.pathname + "#mylist", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }] },{ name: "Adicionar Produto", short_name: "Adicionar", description: "Adicionar novo produto", url: location.pathname + "#add", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }] }] };
-    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }); const manifestURL = URL.createObjectURL(manifestBlob); const link = document.getElementById("pwaManifest"); if (link) link.setAttribute("href", manifestURL);
+    const manifest = { 
+      name: "Mercado Pro - Compras Inteligentes", 
+      short_name: "Mercado Pro", 
+      description: "Gerencie suas listas de compras de forma inteligente.", 
+      start_url: location.pathname + location.search, 
+      scope: "./", 
+      display: "standalone", 
+      orientation: "portrait", 
+      background_color: "#080b14", 
+      theme_color: "#080b14", 
+      lang: "pt-BR", 
+      dir: "ltr", 
+      icons: [
+        { src: ICON_SVG, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+        { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "any" },
+        { src: ICON_SVG, sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }
+      ], 
+      categories: ["shopping", "productivity", "finance"], 
+      shortcuts: [
+        { name: "Minha Lista", short_name: "Lista", description: "Abrir lista ativa", url: location.pathname + "#mylist", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }] },
+        { name: "Adicionar Produto", short_name: "Adicionar", description: "Adicionar novo produto", url: location.pathname + "#add", icons: [{ src: ICON_SVG, sizes: "192x192", type: "image/svg+xml" }] }
+      ] 
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }); 
+    const manifestURL = URL.createObjectURL(manifestBlob); 
+    const link = document.getElementById("pwaManifest"); 
+    if (link) link.setAttribute("href", manifestURL);
   } catch (e) { console.warn("[PWA] Falha ao gerar manifest:", e); }
+  
   const swCode = `
-    const CACHE = 'mercado-pro-v4'; const ASSETS = ['./'];
+    const CACHE = 'mercado-pro-v7'; const ASSETS = ['./'];
     self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).catch(() => {}))); });
     self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
     self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; if (e.request.url.includes('googleapis.com') || e.request.url.includes('firebase')) return; e.respondWith(caches.match(e.request).then((cached) => { const network = fetch(e.request).then((res) => { if (res && res.status === 200 && res.type === 'basic') { const clone = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, clone)); } return res; }).catch(() => cached); return cached || network; })); });
   `;
-  if ("serviceWorker" in navigator) { try { const swBlob = new Blob([swCode], { type: "application/javascript" }); const swURL = URL.createObjectURL(swBlob); navigator.serviceWorker.register(swURL, { scope: "./" }).then(() => console.log("[PWA] Service Worker registrado ✅")).catch((err) => console.warn("[PWA] SW falhou:", err)); } catch (e) { console.warn("[PWA] Erro ao criar SW Blob:", e); } }
-  let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; mostrarBotaoInstalar(); });
-  window.addEventListener("appinstalled", () => { console.log("[PWA] App instalado!"); removerBotaoInstalar(); if (window.App && App.toast) App.toast("App instalado com sucesso!", "success"); });
-  function mostrarBotaoInstalar() { if (document.getElementById("btnPWAInstall")) return; const btn = document.createElement("button"); btn.id = "btnPWAInstall"; btn.innerHTML = '<i class="fas fa-download"></i> Instalar App'; btn.style.cssText = "position:fixed;bottom:88px;right:16px;z-index:1500;padding:12px 18px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,#4f8eff,#10d9a0);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(79,142,255,0.5);font-family:inherit;animation:pwaPop 0.4s ease;"; btn.onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; console.log("[PWA] Escolha:", outcome); deferredPrompt = null; removerBotaoInstalar(); }; document.body.appendChild(btn); if (!document.getElementById("pwaPopStyle")) { const st = document.createElement("style"); st.id = "pwaPopStyle"; st.textContent = "@keyframes pwaPop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}"; document.head.appendChild(st); } }
-  function removerBotaoInstalar() { const b = document.getElementById("btnPWAInstall"); if (b) b.remove(); }
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent); const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (isIOS && !isStandalone) { window.addEventListener("load", () => { setTimeout(() => { if (document.getElementById("btnPWAInstall")) return; const btn = document.createElement("button"); btn.id = "btnPWAInstall"; btn.innerHTML = '<i class="fas fa-arrow-up-from-bracket"></i> Instalar App'; btn.style.cssText = "position:fixed;bottom:88px;right:16px;z-index:1500;padding:12px 18px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,#4f8eff,#10d9a0);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(79,142,255,0.5);font-family:inherit;"; btn.onclick = () => { alert("Para instalar no iPhone/iPad:\n\n1) Toque no botão Compartilhar (quadrado com seta ↑) na barra do Safari\n2) Role e toque em 'Adicionar à Tela de Início'\n3) Confirme tocando em 'Adicionar'\n\nPronto! O Mercado Pro ficará na sua tela inicial."); }; document.body.appendChild(btn); }, 2000); }); }
+  if ("serviceWorker" in navigator) { 
+    try { 
+      const swBlob = new Blob([swCode], { type: "application/javascript" }); 
+      const swURL = URL.createObjectURL(swBlob); 
+      navigator.serviceWorker.register(swURL, { scope: "./" }).then(() => console.log("[PWA] Service Worker registrado ✅")).catch((err) => console.warn("[PWA] SW falhou:", err)); 
+    } catch (e) { console.warn("[PWA] Erro ao criar SW Blob:", e); } 
+  }
+  
+  window.addEventListener("beforeinstallprompt", (e) => { 
+    e.preventDefault(); 
+    window.deferredPrompt = e; 
+    console.log("[PWA] beforeinstallprompt capturado");
+  });
+  
+  window.addEventListener("appinstalled", () => { 
+    console.log("[PWA] App instalado!"); 
+    if (window.App && App.toast) App.toast("App instalado com sucesso!", "success"); 
+  });
 })();
 </script>
 </body>
