@@ -126,255 +126,45 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .w-full { width: 100%; }
 .product-list { display: flex; flex-direction: column; gap: 10px; }
 
-/* ═══════════════════════════════════════════════════════════════
-   MERCADO PRO · DESIGN PREMIUM DOS CARDS DE PRODUTO
-   ═══════════════════════════════════════════════════════════════ */
-
-.product-card {
-  background: linear-gradient(145deg, var(--card) 0%, var(--card-2) 100%);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-}
-.product-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  border-color: var(--border-2);
-}
-.product-card::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  border-radius: 16px 0 0 16px;
-  transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-.product-card.pending::before {
-  background: linear-gradient(180deg, #f7a01e, #e8890a);
-  box-shadow: 2px 0 12px rgba(247, 160, 30, 0.35);
-}
-.product-card.bought::before {
-  background: linear-gradient(180deg, #10d9a0, #06b885);
-  box-shadow: 2px 0 12px rgba(16, 217, 160, 0.35);
-}
-.product-card.bought {
-  opacity: 0.94;
-  background: linear-gradient(145deg, var(--card) 0%, rgba(16, 217, 160, 0.03) 100%);
-}
-.product-row {
-  display: grid;
-  grid-template-columns: 32px 1fr auto 24px;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px 16px 20px;
-  cursor: pointer;
-  user-select: none;
-  min-height: 84px;
-  position: relative;
-}
+/* DESIGN PREMIUM DOS CARDS DE PRODUTO */
+.product-card { background: linear-gradient(145deg, var(--card) 0%, var(--card-2) 100%); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; position: relative; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+.product-card:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); border-color: var(--border-2); }
+.product-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 16px 0 0 16px; transition: background 0.25s ease, box-shadow 0.25s ease; }
+.product-card.pending::before { background: linear-gradient(180deg, #f7a01e, #e8890a); box-shadow: 2px 0 12px rgba(247, 160, 30, 0.35); }
+.product-card.bought::before { background: linear-gradient(180deg, #10d9a0, #06b885); box-shadow: 2px 0 12px rgba(16, 217, 160, 0.35); }
+.product-card.bought { opacity: 0.94; background: linear-gradient(145deg, var(--card) 0%, rgba(16, 217, 160, 0.03) 100%); }
+.product-row { display: grid; grid-template-columns: 32px 1fr auto 24px; align-items: center; gap: 14px; padding: 16px 18px 16px 20px; cursor: pointer; user-select: none; min-height: 84px; position: relative; }
 .product-row:hover { background: rgba(79, 142, 255, 0.035); }
-.check-box {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  border: 2px solid var(--border-2);
-  background: var(--card-2);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: transparent;
-  flex-shrink: 0;
-  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.check-box:hover {
-  border-color: var(--accent);
-  transform: scale(1.05);
-}
-.check-box.checked {
-  background: linear-gradient(135deg, #10d9a0, #06b885);
-  border-color: transparent;
-  color: white;
-  box-shadow: 0 4px 14px rgba(16, 217, 160, 0.4);
-}
-.product-info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-}
-.product-name {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.2px;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.product-card.bought .product-name {
-  color: var(--text-2);
-  text-decoration: line-through;
-  text-decoration-color: rgba(139, 149, 176, 0.5);
-  text-decoration-thickness: 1.5px;
-}
-.product-meta-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11.5px;
-  color: var(--text-2);
-  font-weight: 500;
-}
-.product-meta-row .meta-sep {
-  opacity: 0.4;
-  font-size: 10px;
-}
-.price-change {
-  font-size: 10.5px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  letter-spacing: 0.2px;
-}
-.price-change.up {
-  color: #ff6b85;
-  background: rgba(255, 84, 112, 0.12);
-  border: 1px solid rgba(255, 84, 112, 0.18);
-}
-.price-change.down {
-  color: #1ee0a8;
-  background: rgba(16, 217, 160, 0.12);
-  border: 1px solid rgba(16, 217, 160, 0.18);
-}
-.product-values {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 3px;
-  flex-shrink: 0;
-  min-width: 78px;
-}
-.product-total {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  color: var(--text);
-  line-height: 1.1;
-}
+.check-box { width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--border-2); background: var(--card-2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; flex-shrink: 0; transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+.check-box:hover { border-color: var(--accent); transform: scale(1.05); }
+.check-box.checked { background: linear-gradient(135deg, #10d9a0, #06b885); border-color: transparent; color: white; box-shadow: 0 4px 14px rgba(16, 217, 160, 0.4); }
+.product-info { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.product-name { font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-card.bought .product-name { color: var(--text-2); text-decoration: line-through; text-decoration-color: rgba(139, 149, 176, 0.5); text-decoration-thickness: 1.5px; }
+.product-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: var(--text-2); font-weight: 500; }
+.product-meta-row .meta-sep { opacity: 0.4; font-size: 10px; }
+.price-change { font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.2px; }
+.price-change.up { color: #ff6b85; background: rgba(255, 84, 112, 0.12); border: 1px solid rgba(255, 84, 112, 0.18); }
+.price-change.down { color: #1ee0a8; background: rgba(16, 217, 160, 0.12); border: 1px solid rgba(16, 217, 160, 0.18); }
+.product-values { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px; flex-shrink: 0; min-width: 78px; }
+.product-total { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); line-height: 1.1; }
 .product-card.bought .product-total { color: var(--green); }
-.product-unit {
-  font-size: 11px;
-  color: var(--text-3);
-  font-weight: 600;
-  letter-spacing: 0.2px;
-}
-.product-chevron {
-  color: var(--text-3);
-  transition: transform 0.3s ease, color 0.2s;
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  background: rgba(79, 142, 255, 0.06);
-}
-.product-card:hover .product-chevron {
-  color: var(--accent);
-  background: rgba(79, 142, 255, 0.12);
-}
-.product-card.expanded .product-chevron {
-  transform: rotate(180deg);
-  color: var(--accent);
-  background: rgba(79, 142, 255, 0.15);
-}
-.product-expansion {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
-  border-top: 1px solid transparent;
-}
-.product-card.expanded .product-expansion {
-  max-height: 1200px;
-  border-top-color: var(--border);
-  padding: 18px;
-  background: linear-gradient(180deg, rgba(79, 142, 255, 0.04), transparent);
-}
-.expansion-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.expansion-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.expansion-item:hover {
-  border-color: var(--border-2);
-  transform: translateY(-1px);
-}
-.expansion-item .lbl {
-  font-size: 9.5px;
-  text-transform: uppercase;
-  color: var(--text-3);
-  font-weight: 800;
-  margin-bottom: 5px;
-  letter-spacing: 1px;
-}
-.expansion-item .val {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text);
-  word-break: break-word;
-}
-.expansion-notes {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  font-size: 13px;
-  color: var(--text-2);
-  line-height: 1.5;
-}
-.expansion-notes strong {
-  color: var(--text);
-  display: block;
-  margin-bottom: 5px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.expansion-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding-top: 4px;
-}
+.product-unit { font-size: 11px; color: var(--text-3); font-weight: 600; letter-spacing: 0.2px; }
+.product-chevron { color: var(--text-3); transition: transform 0.3s ease, color 0.2s; font-size: 11px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(79, 142, 255, 0.06); }
+.product-card:hover .product-chevron { color: var(--accent); background: rgba(79, 142, 255, 0.12); }
+.product-card.expanded .product-chevron { transform: rotate(180deg); color: var(--accent); background: rgba(79, 142, 255, 0.15); }
+.product-expansion { max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1); border-top: 1px solid transparent; }
+.product-card.expanded .product-expansion { max-height: 1200px; border-top-color: var(--border); padding: 18px; background: linear-gradient(180deg, rgba(79, 142, 255, 0.04), transparent); }
+.expansion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.expansion-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; transition: border-color 0.2s, transform 0.2s; }
+.expansion-item:hover { border-color: var(--border-2); transform: translateY(-1px); }
+.expansion-item .lbl { font-size: 9.5px; text-transform: uppercase; color: var(--text-3); font-weight: 800; margin-bottom: 5px; letter-spacing: 1px; }
+.expansion-item .val { font-size: 13.5px; font-weight: 600; color: var(--text); word-break: break-word; }
+.expansion-notes { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.expansion-notes strong { color: var(--text); display: block; margin-bottom: 5px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.expansion-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
 @media (max-width: 480px) {
-  .product-row {
-    grid-template-columns: 30px 1fr auto 20px;
-    gap: 10px;
-    padding: 14px 14px 14px 16px;
-    min-height: 78px;
-  }
+  .product-row { grid-template-columns: 30px 1fr auto 20px; gap: 10px; padding: 14px 14px 14px 16px; min-height: 78px; }
   .product-name { font-size: 14px; }
   .product-total { font-size: 14.5px; }
   .product-unit { font-size: 10px; }
@@ -385,8 +175,6 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   .expansion-item { padding: 10px 11px; }
   .expansion-item .val { font-size: 12.5px; }
 }
-/* FIM DO DESIGN PREMIUM DOS CARDS */
-
 .inline-edit-form { background: var(--card-3); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .form-group { display: flex; flex-direction: column; gap: 5px; }
@@ -553,6 +341,7 @@ tbody tr:hover { background: var(--card-2); }
 .text-orange { color: var(--orange) !important; }
 .text-red { color: var(--red) !important; }
 .text-accent { color: var(--accent) !important; }
+.text-cyan { color: var(--cyan) !important; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 .price-history-list { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 8px; }
@@ -605,7 +394,6 @@ tbody tr:hover { background: var(--card-2); }
   <div class="content">
     <div class="page active" id="page-dashboard">
       <div class="list-selector-bar"><label><i class="fas fa-list"></i> Lista Ativa</label><select id="dashListSelector" onchange="App.selectActiveList(this.value)"></select><button class="btn btn-ghost btn-sm" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar</button></div>
-      
       <div style="background: linear-gradient(135deg, rgba(16,217,160,0.1), rgba(79,142,255,0.1)); border: 1px solid rgba(16,217,160,0.3); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: transform 0.2s;" onclick="App.navigate('defaultlist')" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
         <div style="display:flex; align-items:center; gap:12px;">
           <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px var(--green-glow);"><i class="fas fa-star"></i></div>
@@ -616,7 +404,6 @@ tbody tr:hover { background: var(--card-2); }
         </div>
         <i class="fas fa-chevron-right" style="color: var(--green);"></i>
       </div>
-
       <div class="cards-grid">
         <div class="stat-card total" onclick="App.cardClick('all')"><div class="stat-head"><span class="stat-label">Valor Total</span><span class="stat-icon"><i class="fas fa-shopping-cart"></i></span></div><div><div class="stat-value" id="dashTotal">R$ 0,00</div><div class="stat-sub"><i class="fas fa-circle-info"></i> <span id="dashTotalSub">Nenhum produto</span></div></div></div>
         <div class="stat-card comprado" onclick="App.cardClick('comprado')"><div class="stat-head"><span class="stat-label">Já Comprado</span><span class="stat-icon"><i class="fas fa-circle-check"></i></span></div><div><div class="stat-value" id="dashComprado">R$ 0,00</div><div class="stat-sub"><i class="fas fa-check"></i> <span id="dashCompradoSub">0 itens</span></div></div></div>
@@ -629,7 +416,7 @@ tbody tr:hover { background: var(--card-2); }
         <div class="progress-legend"><span><span class="legend-dot green"></span> <span id="progressBought">R$ 0,00 comprado</span></span><span><span class="legend-dot orange"></span> <span id="progressRemaining">R$ 0,00 restante</span></span></div>
       </div>
     </div>
-        <div class="page" id="page-mylist">
+    <div class="page" id="page-mylist">
       <div class="section-header"><div><div class="section-title">Minha Lista</div><div class="section-sub" id="mylistLabel">—</div></div><div style="display:flex;gap:8px;"><button class="btn btn-ghost" onclick="App.openExportModal()"><i class="fas fa-share-nodes"></i> Exportar</button><button class="btn btn-primary" onclick="App.openAddProduct()"><i class="fas fa-plus"></i> Adicionar</button></div></div>
       <div class="filters-bar"><div class="search-input"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Pesquisar produto..." oninput="App.renderMyList()"></div><select id="filterCategory" class="filter-select" onchange="App.renderMyList()"><option value="">Categorias</option></select><select id="filterMarket" class="filter-select" onchange="App.renderMyList()"><option value="">Mercados</option></select><select id="sortBy" class="filter-select" onchange="App.renderMyList()"><option value="name">Nome A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="qty-desc">Maior qtd</option><option value="recent">Recentes</option></select></div>
       <div class="filters-bar"><div class="filter-chip active" data-filter="all" onclick="App.setFilter('all')"><i class="fas fa-list"></i> Todos</div><div class="filter-chip" data-filter="comprado" onclick="App.setFilter('comprado')"><i class="fas fa-check"></i> Comprados</div><div class="filter-chip" data-filter="pendente" onclick="App.setFilter('pendente')"><i class="fas fa-clock"></i> Pendentes</div></div>
@@ -678,11 +465,35 @@ tbody tr:hover { background: var(--card-2); }
       <div class="section-header"><div><div class="section-title">Gráficos e Estatísticas</div><div class="section-sub">Análise profissional</div></div></div>
       <div class="chart-toolbar"><label>Filtrar por:</label><select id="chartListFilter" onchange="App.renderCharts()"><option value="">Lista atual</option></select><select id="chartStatusFilter" onchange="App.renderCharts()"><option value="all">Todos os produtos</option><option value="bought">Apenas comprados</option><option value="pending">Apenas pendentes</option></select></div>
       <div id="chartsEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-chart-line"></i></div><div class="empty-title">Sem dados suficientes</div><div class="empty-text">Adicione produtos para gerar gráficos.</div></div>
+      
+      <div class="cards-grid" id="economyCards">
+        <div class="stat-card" style="border-top: 2px solid var(--accent);">
+          <div class="stat-head"><span class="stat-label">Valor Anterior</span><span class="stat-icon" style="background:rgba(79,142,255,0.15);color:var(--accent)"><i class="fas fa-history"></i></span></div>
+          <div><div class="stat-value text-accent" id="econPrevTotal">R$ 0,00</div><div class="stat-sub">Custo se não houvesse reduções</div></div>
+        </div>
+        <div class="stat-card" style="border-top: 2px solid var(--cyan);">
+          <div class="stat-head"><span class="stat-label">Total Pago</span><span class="stat-icon" style="background:rgba(34,211,238,0.15);color:var(--cyan)"><i class="fas fa-money-bill-wave"></i></span></div>
+          <div><div class="stat-value text-cyan" id="econPaidTotal">R$ 0,00</div><div class="stat-sub">Valor efetivamente pago</div></div>
+        </div>
+        <div class="stat-card" style="border-top: 2px solid var(--green);">
+          <div class="stat-head"><span class="stat-label">Economia Real</span><span class="stat-icon" style="background:rgba(16,217,160,0.15);color:var(--green)"><i class="fas fa-piggy-bank"></i></span></div>
+          <div><div class="stat-value text-green" id="econSavedTotal">R$ 0,00</div><div class="stat-sub" id="econSavedPct">0% de economia</div></div>
+        </div>
+        <div class="stat-card" style="border-top: 2px solid var(--purple);">
+          <div class="stat-head"><span class="stat-label">Itens com Desconto</span><span class="stat-icon" style="background:rgba(155,107,255,0.15);color:var(--purple)"><i class="fas fa-tags"></i></span></div>
+          <div><div class="stat-value text-purple" id="econItemsCount">0</div><div class="stat-sub">Produtos com redução real</div></div>
+        </div>
+      </div>
+
       <div class="chart-grid" id="chartsGrid">
         <div class="chart-card"><div class="chart-title"><i class="fas fa-circle-half-stroke"></i> Comprados vs Pendentes</div><div class="chart-wrapper"><canvas id="chart1"></canvas></div></div>
         <div class="chart-card"><div class="chart-title"><i class="fas fa-tags"></i> Gastos por Categoria</div><div class="chart-wrapper"><canvas id="chart2"></canvas></div></div>
         <div class="chart-card"><div class="chart-title"><i class="fas fa-store"></i> Gastos por Mercado</div><div class="chart-wrapper"><canvas id="chart3"></canvas></div></div>
         <div class="chart-card"><div class="chart-title"><i class="fas fa-chart-line"></i> Evolução Mensal</div><div class="chart-wrapper"><canvas id="chart4"></canvas></div></div>
+        
+        <div class="chart-card"><div class="chart-title"><i class="fas fa-chart-bar text-accent"></i> Economia por Produto</div><div class="chart-wrapper"><canvas id="chartEconomy"></canvas></div></div>
+        <div class="chart-card" style="grid-column: 1 / -1;"><div class="chart-title"><i class="fas fa-list-check text-green"></i> Histórico de Economia</div><div id="economyHistoryList" style="max-height: 300px; overflow-y: auto; margin-top:10px;"></div></div>
+
         <div class="chart-card" style="grid-column: 1 / -1;"><div class="chart-title"><i class="fas fa-arrow-trend-up"></i> Evolução de Preço: <span id="productChartName" style="color:var(--accent);">Selecione um produto</span></div><select id="productChartSelect" class="filter-select" style="margin-bottom:12px;width:100%;" onchange="App.renderProductPriceChart(this.value)"><option value="">Selecione um produto...</option></select><div class="chart-wrapper" style="height:200px;"><canvas id="chart5"></canvas></div></div>
       </div>
     </div>
@@ -961,7 +772,7 @@ const App = (() => {
       </div>
     </div>`;
   }
-    function toggleExpand(id, ev) { if (ev) ev.stopPropagation(); expandedProductId = expandedProductId===id?null:id; if (editingInlineId && editingInlineId !== expandedProductId) editingInlineId = null; renderPage(currentPage); }
+  function toggleExpand(id, ev) { if (ev) ev.stopPropagation(); expandedProductId = expandedProductId===id?null:id; if (editingInlineId && editingInlineId !== expandedProductId) editingInlineId = null; renderPage(currentPage); }
   function startInlineEdit(id) { 
     editingInlineId = id; 
     expandedProductId = id; 
@@ -992,7 +803,23 @@ const App = (() => {
     p.name = name; p.categoryId = document.getElementById('ie_category').value; p.marketId = document.getElementById('ie_market').value; p.unitPrice = newPrice; p.quantity = qty; p.unit = document.getElementById('ie_unit').value.trim()||'un'; p.notes = document.getElementById('ie_notes').value.trim(); p.updatedAt = new Date().toISOString();
     logHistory('edit', `Produto editado: ${name}`, 'fa-pen'); saveState(); editingInlineId = null; renderAll(); checkBudgetAlerts(); toast('Produto atualizado','success');
   }
-  function toggleBought(id) { const p = state.products.find(x=>x.id===id); if (!p) return; p.bought = !p.bought; p.updatedAt = new Date().toISOString(); addNotification({ type:'success', category:'edit', title:`${p.bought?'Marcado':'Desmarcado'}: ${p.name}`, text:p.bought?'Comprado':'Pendente', icon:p.bought?'fa-check':'fa-rotate-left' }); logHistory('edit', `${p.name} ${p.bought?'comprado':'desmarcado'}`, p.bought?'fa-check':'fa-rotate-left'); saveState(); renderAll(); if (currentPage==='charts') renderCharts(); }
+  function toggleBought(id) { 
+    const p = state.products.find(x=>x.id===id); if (!p) return; 
+    p.bought = !p.bought; 
+    p.updatedAt = new Date().toISOString(); 
+    
+    if (p.bought) {
+      p.purchasePrice = p.unitPrice;
+      p.purchaseDate = new Date().toISOString();
+    } else {
+      p.purchasePrice = null;
+      p.purchaseDate = null;
+    }
+
+    addNotification({ type:'success', category:'edit', title:`${p.bought?'Marcado':'Desmarcado'}: ${p.name}`, text:p.bought?'Comprado':'Pendente', icon:p.bought?'fa-check':'fa-rotate-left' }); 
+    logHistory('edit', `${p.name} ${p.bought?'comprado':'desmarcado'}`, p.bought?'fa-check':'fa-rotate-left'); 
+    saveState(); renderAll(); if (currentPage==='charts') renderCharts(); 
+  }
   function duplicateProduct(id) { const p = state.products.find(x=>x.id===id); if (!p) return; const cp = { ...p, id:'prod_'+uid(), name:p.name+' (cópia)', createdAt:new Date().toISOString(), bought:false, priceHistory: [] }; state.products.push(cp); logHistory('add', `Produto duplicado: ${p.name}`, 'fa-copy'); saveState(); renderAll(); toast('Produto duplicado','success'); }
   function deleteProduct(id) { const p = state.products.find(x=>x.id===id); if (!p) return; if (!confirm(`Excluir "${p.name}"?`)) return; state.products = state.products.filter(x=>x.id!==id); addNotification({ type:'danger', category:'delete', title:`Produto excluído: ${p.name}`, text:'Removido', icon:'fa-trash' }); logHistory('delete', `Produto excluído: ${p.name}`, 'fa-trash'); saveState(); renderAll(); toast('Produto excluído','success'); }
   function setFilter(f) { currentFilter = f; document.querySelectorAll('.filter-chip[data-filter]').forEach(el=>el.classList.toggle('active', el.dataset.filter===f)); renderMyList(); }
@@ -1053,10 +880,67 @@ const App = (() => {
     if (!window.Chart) return;
     const gridEl = document.getElementById('chartsGrid'); const emptyEl = document.getElementById('chartsEmpty'); const filterId = document.getElementById('chartListFilter')?.value||''; const statusF = document.getElementById('chartStatusFilter')?.value||'all'; const listId = filterId || state.activeListId;
     let products = getListProducts(listId); if (statusF==='bought') products = products.filter(p=>p.bought); else if (statusF==='pending') products = products.filter(p=>!p.bought);
+    
+    let econPrevTotal = 0, econPaidTotal = 0, econSavedTotal = 0, econItemsCount = 0, chartEconLabels = [], chartEconData = [];
+    
+    products.filter(p => p.bought).forEach(p => {
+      const hist = p.priceHistory || [];
+      let lastReduction = 0;
+      if (hist.length > 0) {
+        const last = hist[hist.length - 1];
+        if (last.newPrice < last.oldPrice) lastReduction = last.oldPrice - last.newPrice;
+      }
+      const currentP = p.purchasePrice !== undefined && p.purchasePrice !== null ? p.purchasePrice : p.unitPrice;
+      const qty = Number(p.quantity) || 0;
+      
+      econPaidTotal += currentP * qty;
+      if (lastReduction > 0) {
+        const saved = lastReduction * qty;
+        econSavedTotal += saved;
+        econPrevTotal += (p.unitPrice + lastReduction) * qty;
+        econItemsCount++;
+        chartEconLabels.push(p.name);
+        chartEconData.push(saved);
+      } else {
+        econPrevTotal += currentP * qty;
+      }
+    });
+    
+    const econPct = econPrevTotal > 0 ? (econSavedTotal / econPrevTotal * 100).toFixed(1) : 0;
+
+    if(document.getElementById('econPrevTotal')) {
+        document.getElementById('econPrevTotal').textContent = formatMoney(econPrevTotal);
+        document.getElementById('econPaidTotal').textContent = formatMoney(econPaidTotal);
+        document.getElementById('econSavedTotal').textContent = formatMoney(econSavedTotal);
+        document.getElementById('econSavedPct').textContent = `${econPct}% de economia real`;
+        document.getElementById('econItemsCount').textContent = econItemsCount;
+    }
+
+    const histList = document.getElementById('economyHistoryList');
+    if (histList) {
+        const savedProds = products.filter(p => p.bought && p.priceHistory?.length > 0 && p.priceHistory[p.priceHistory.length-1].newPrice < p.priceHistory[p.priceHistory.length-1].oldPrice);
+        if (savedProds.length === 0) {
+          histList.innerHTML = '<div class="empty-state" style="padding:20px;"><div class="empty-text">Nenhuma economia registrada ainda.</div></div>';
+        } else {
+          histList.innerHTML = savedProds.map(p => {
+            const last = p.priceHistory[p.priceHistory.length-1];
+            const saved = (last.oldPrice - last.newPrice) * p.quantity;
+            return `<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid var(--border); font-size:13px;">
+              <div><strong>${escapeHtml(p.name)}</strong><br><span style="color:var(--text-2);font-size:11px;">De ${formatMoney(last.oldPrice)} por ${formatMoney(last.newPrice)}</span></div>
+              <div style="text-align:right;"><span class="text-green" style="font-weight:700;">Economizou ${formatMoney(saved)}</span><br><span style="color:var(--text-2);font-size:11px;">${p.quantity} un.</span></div>
+            </div>`;
+          }).join('');
+        }
+    }
+
     if (!products.length) { if(gridEl) gridEl.classList.add('hidden'); if(emptyEl) emptyEl.classList.remove('hidden'); return; }
     if(gridEl) gridEl.classList.remove('hidden'); if(emptyEl) emptyEl.classList.add('hidden');
     const t = calcTotals(products); const isDark = state.settings.theme==='dark'; const gridColor = isDark?'rgba(35,45,71,0.5)':'rgba(220,228,240,0.7)'; const txtColor = isDark?'#8b95b0':'#5a6b87'; const fontFamily = 'Inter, sans-serif';
-    ['chart1','chart2','chart3','chart4'].forEach(k=>{ if(charts[k]) charts[k].destroy(); });
+    ['chart1','chart2','chart3','chart4','chartEconomy'].forEach(k=>{ if(charts[k]) charts[k].destroy(); });
+    
+    const chEcon = document.getElementById('chartEconomy');
+    if (chEcon) charts.chartEconomy = new Chart(chEcon, { type: 'bar', data: { labels: chartEconLabels.length > 0 ? chartEconLabels : ['Nenhum'], datasets: [{ label: 'Economia (R$)', data: chartEconData.length > 0 ? chartEconData : [0], backgroundColor: '#10d9a0', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: txtColor, callback: v => 'R$ ' + v }, grid: { color: gridColor } }, x: { ticks: { color: txtColor }, grid: { display: false } } } } });
+
     const ch1 = document.getElementById('chart1'); if (ch1) charts.chart1 = new Chart(ch1, { type:'doughnut', data:{ labels:['Comprados','Pendentes'], datasets:[{ data:[t.qtdComprado,t.qtdPendente], backgroundColor:['#10d9a0','#f7a01e'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:txtColor, font:{ family:fontFamily, size:12 } } } }, cutout:'62%' } });
     const byCat = {}; products.forEach(p=>{ const c=getCategory(p.categoryId); byCat[c.name]=(byCat[c.name]||0)+toCents(p.unitPrice)*(Number(p.quantity)||0); }); const catLabels = Object.keys(byCat), catData = catLabels.map(k=>byCat[k]/100);
     const palette = ['#4f8eff','#10d9a0','#f7a01e','#9b6bff','#22d3ee','#ff5470','#3b82f6','#06b885']; const ch2 = document.getElementById('chart2');
@@ -1065,6 +949,7 @@ const App = (() => {
     if (ch3) charts.chart3 = new Chart(ch3, { type:'pie', data:{ labels:mkLabels, datasets:[{ data:mkData, backgroundColor:palette, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:txtColor, font:{ family:fontFamily, size:11 } } } } } });
     const byMonth = {}; state.lists.forEach(l=>{ const t2=calcTotals(getListProducts(l.id)); const k=`${l.year}-${String(l.month+1).padStart(2,'0')}`; if(!l.isDefault) byMonth[k]=(byMonth[k]||0)+t2.totalCents/100; }); const mKeys = Object.keys(byMonth).sort(); const ch4 = document.getElementById('chart4');
     if (ch4) charts.chart4 = new Chart(ch4, { type:'line', data:{ labels:mKeys, datasets:[{ label:'Total mensal', data:mKeys.map(k=>byMonth[k]), borderColor:'#4f8eff', backgroundColor:'rgba(79,142,255,0.15)', tension:0.4, fill:true, pointBackgroundColor:'#10d9a0', pointRadius:5 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ ticks:{ color:txtColor, callback:v=>'R$ '+v.toFixed(0) }, grid:{ color:gridColor } }, x:{ ticks:{ color:txtColor }, grid:{ display:false } } } } });
+    
     const sel = document.getElementById('productChartSelect'); if (sel && sel.options.length <= 1) { const uniqueProducts = [...new Set(state.products.map(p => p.name))]; sel.innerHTML = '<option value="">Selecione um produto...</option>' + uniqueProducts.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join(''); }
   }
   function renderProductPriceChart(productName) {
