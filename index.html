@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mercado Pro">
-<link rel="manifest" id="pwaManifest">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="icon" type="image/png" href="icone.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
@@ -20,10 +20,15 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-  import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc, onSnapshot, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyDqnH0nW_PbIxQ8JeX7FZQtRf0pYZGBWDI", authDomain: window.location.hostname, projectId: "meumercado-pro", storageBucket: "meumercado-pro.firebasestorage.app", messagingSenderId: "114670799737", appId: "1:114670799737:web:b03ce92230e8ad1e3cfda8" };
   const app = initializeApp(firebaseConfig);
-  window.fbAuth = getAuth(app); window.fbDb = getFirestore(app); window.fbSignIn = signInWithEmailAndPassword; window.fbCreateUser = createUserWithEmailAndPassword; window.fbOnAuth = onAuthStateChanged; window.fbSignOut = signOut; window.fbSendPasswordResetEmail = sendPasswordResetEmail; window.fbDoc = doc; window.fbSetDoc = setDoc; window.fbGetDoc = getDoc; window.fbOnSnapshot = onSnapshot; window.firebaseReady = true;
+  const db = getFirestore(app);
+  enableIndexedDbPersistence(db).catch((err) => {
+    if (err.code === 'failed-precondition') { console.warn('[Firestore] Persistência offline: múltiplas abas abertas.'); }
+    else if (err.code === 'unimplemented') { console.warn('[Firestore] Persistência offline não suportada.'); }
+  });
+  window.fbAuth = getAuth(app); window.fbDb = db; window.fbSignIn = signInWithEmailAndPassword; window.fbCreateUser = createUserWithEmailAndPassword; window.fbOnAuth = onAuthStateChanged; window.fbSignOut = signOut; window.fbSendPasswordResetEmail = sendPasswordResetEmail; window.fbDoc = doc; window.fbSetDoc = setDoc; window.fbGetDoc = getDoc; window.fbOnSnapshot = onSnapshot; window.firebaseReady = true;
 </script>
 <style>
 :root { --bg: #080b14; --bg-2: #0d1220; --card: #111827; --card-2: #1a2234; --card-3: #232d44; --border: #232d47; --border-2: #2e3a56; --text: #e8edf7; --text-2: #8b95b0; --text-3: #5f6a85; --accent: #4f8eff; --accent-2: #3b82f6; --accent-glow: rgba(79,142,255,0.35); --green: #10d9a0; --green-2: #06b885; --green-glow: rgba(16,217,160,0.3); --orange: #f7a01e; --red: #ff5470; --purple: #9b6bff; --cyan: #22d3ee; --shadow: 0 12px 40px rgba(0,0,0,0.5); --shadow-sm: 0 4px 16px rgba(0,0,0,0.3); --radius: 18px; --radius-sm: 12px; --radius-lg: 22px; --sidebar-w: 260px; --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
@@ -125,267 +130,44 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .btn-sm { padding: 7px 12px; font-size: 12.5px; }
 .w-full { width: 100%; }
 .product-list { display: flex; flex-direction: column; gap: 10px; }
-
-/* DESIGN PREMIUM DOS CARDS DE PRODUTO - ALTURA FIXA */
-.product-card { 
-  background: linear-gradient(145deg, var(--card) 0%, var(--card-2) 100%); 
-  border: 1px solid var(--border); 
-  border-radius: 16px; 
-  overflow: hidden; 
-  position: relative; 
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; 
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); 
-}
-.product-card:hover { 
-  transform: translateY(-1px); 
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); 
-  border-color: var(--border-2); 
-}
-.product-card::before { 
-  content: ''; 
-  position: absolute; 
-  left: 0; top: 0; bottom: 0; 
-  width: 4px; 
-  border-radius: 16px 0 0 16px; 
-  transition: background 0.25s ease, box-shadow 0.25s ease; 
-}
-.product-card.pending::before { 
-  background: linear-gradient(180deg, #f7a01e, #e8890a); 
-  box-shadow: 2px 0 12px rgba(247, 160, 30, 0.35); 
-}
-.product-card.bought::before { 
-  background: linear-gradient(180deg, #10d9a0, #06b885); 
-  box-shadow: 2px 0 12px rgba(16, 217, 160, 0.35); 
-}
-.product-card.bought { 
-  opacity: 0.94; 
-  background: linear-gradient(145deg, var(--card) 0%, rgba(16, 217, 160, 0.03) 100%); 
-}
-.product-row { 
-  display: grid; 
-  grid-template-columns: 32px 1fr 110px 24px; /* Coluna de valores mais larga */
-  align-items: center; 
-  gap: 14px; 
-  padding: 16px 18px 16px 20px; 
-  cursor: pointer; 
-  user-select: none; 
-  height: 84px; /* ALTURA FIXA */
-  min-height: 84px; 
-  max-height: 84px; 
-  box-sizing: border-box; 
-  overflow: hidden;
-  position: relative; 
-}
+.product-card { background: linear-gradient(145deg, var(--card) 0%, var(--card-2) 100%); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; position: relative; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+.product-card:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); border-color: var(--border-2); }
+.product-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 16px 0 0 16px; transition: background 0.25s ease, box-shadow 0.25s ease; }
+.product-card.pending::before { background: linear-gradient(180deg, #f7a01e, #e8890a); box-shadow: 2px 0 12px rgba(247, 160, 30, 0.35); }
+.product-card.bought::before { background: linear-gradient(180deg, #10d9a0, #06b885); box-shadow: 2px 0 12px rgba(16, 217, 160, 0.35); }
+.product-card.bought { opacity: 0.94; background: linear-gradient(145deg, var(--card) 0%, rgba(16, 217, 160, 0.03) 100%); }
+.product-row { display: grid; grid-template-columns: 32px 1fr 110px 24px; align-items: center; gap: 14px; padding: 16px 18px 16px 20px; cursor: pointer; user-select: none; height: 84px; min-height: 84px; max-height: 84px; box-sizing: border-box; overflow: hidden; position: relative; }
 .product-row:hover { background: rgba(79, 142, 255, 0.035); }
-.check-box { 
-  width: 28px; 
-  height: 28px; 
-  border-radius: 9px; 
-  border: 2px solid var(--border-2); 
-  background: var(--card-2); 
-  cursor: pointer; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  font-size: 12px; 
-  color: transparent; 
-  flex-shrink: 0; 
-  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1); 
-}
-.check-box:hover { 
-  border-color: var(--accent); 
-  transform: scale(1.05); 
-}
-.check-box.checked { 
-  background: linear-gradient(135deg, #10d9a0, #06b885); 
-  border-color: transparent; 
-  color: white; 
-  box-shadow: 0 4px 14px rgba(16, 217, 160, 0.4); 
-}
-.product-info { 
-  min-width: 0; 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: center; 
-  gap: 6px; 
-  overflow: hidden;
-}
-.product-name { 
-  font-size: 15px; 
-  font-weight: 700; 
-  line-height: 1.25; 
-  letter-spacing: -0.2px; 
-  color: var(--text); 
-  white-space: nowrap; 
-  overflow: hidden; 
-  text-overflow: ellipsis; 
-}
-.product-card.bought .product-name { 
-  color: var(--text-2); 
-  text-decoration: line-through; 
-  text-decoration-color: rgba(139, 149, 176, 0.5); 
-  text-decoration-thickness: 1.5px; 
-}
-.product-meta-row { 
-  display: flex; 
-  align-items: center; 
-  flex-wrap: nowrap; 
-  gap: 8px; 
-  font-size: 11.5px; 
-  color: var(--text-2); 
-  font-weight: 500; 
-  overflow: hidden;
-}
-.product-meta-row .meta-sep { 
-  opacity: 0.4; 
-  font-size: 10px; 
-}
-/* NOVO BLOCO DE VALORES ALINHADOS À DIREITA */
-.product-values { 
-  display: flex; 
-  flex-direction: column; 
-  align-items: flex-end; 
-  justify-content: center; 
-  gap: 4px; 
-  flex-shrink: 0; 
-  width: 100%;
-}
-.product-total { 
-  font-size: 16px; 
-  font-weight: 800; 
-  letter-spacing: -0.4px; 
-  color: var(--text); 
-  line-height: 1; 
-}
+.check-box { width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--border-2); background: var(--card-2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; flex-shrink: 0; transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+.check-box:hover { border-color: var(--accent); transform: scale(1.05); }
+.check-box.checked { background: linear-gradient(135deg, #10d9a0, #06b885); border-color: transparent; color: white; box-shadow: 0 4px 14px rgba(16, 217, 160, 0.4); }
+.product-info { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; }
+.product-name { font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-card.bought .product-name { color: var(--text-2); text-decoration: line-through; text-decoration-color: rgba(139, 149, 176, 0.5); text-decoration-thickness: 1.5px; }
+.product-meta-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; font-size: 11.5px; color: var(--text-2); font-weight: 500; overflow: hidden; }
+.product-meta-row .meta-sep { opacity: 0.4; font-size: 10px; }
+.product-values { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; flex-shrink: 0; width: 100%; }
+.product-total { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); line-height: 1; }
 .product-card.bought .product-total { color: var(--green); }
-.product-unit { 
-  font-size: 10.5px; 
-  color: var(--text-3); 
-  font-weight: 600; 
-  letter-spacing: 0.2px; 
-  line-height: 1;
-}
-/* NOVA ETIQUETA DE VARIAÇÃO DE PREÇO - FICA EMBAIXO DO UNITÁRIO */
-.price-change { 
-  font-size: 9.5px; 
-  font-weight: 700; 
-  display: inline-flex; 
-  align-items: center; 
-  gap: 2px; 
-  padding: 2px 6px; 
-  border-radius: 4px; 
-  letter-spacing: 0.2px; 
-  line-height: 1;
-  margin-top: 2px;
-}
-.price-change.up { 
-  color: #ff6b85; 
-  background: rgba(255, 84, 112, 0.12); 
-  border: 1px solid rgba(255, 84, 112, 0.18); 
-}
-.price-change.down { 
-  color: #1ee0a8; 
-  background: rgba(16, 217, 160, 0.12); 
-  border: 1px solid rgba(16, 217, 160, 0.18); 
-}
-.product-chevron { 
-  color: var(--text-3); 
-  transition: transform 0.3s ease, color 0.2s; 
-  font-size: 11px; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  width: 24px; 
-  height: 24px; 
-  border-radius: 50%; 
-  background: rgba(79, 142, 255, 0.06); 
-}
-.product-card:hover .product-chevron { 
-  color: var(--accent); 
-  background: rgba(79, 142, 255, 0.12); 
-}
-.product-card.expanded .product-chevron { 
-  transform: rotate(180deg); 
-  color: var(--accent); 
-  background: rgba(79, 142, 255, 0.15); 
-}
-.product-expansion { 
-  max-height: 0; 
-  overflow: hidden; 
-  transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1); 
-  border-top: 1px solid transparent; 
-}
-.product-card.expanded .product-expansion { 
-  max-height: 1200px; 
-  border-top-color: var(--border); 
-  padding: 18px; 
-  background: linear-gradient(180deg, rgba(79, 142, 255, 0.04), transparent); 
-}
-.expansion-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
-  gap: 10px; 
-  margin-bottom: 14px; 
-}
-.expansion-item { 
-  background: var(--card); 
-  border: 1px solid var(--border); 
-  border-radius: 12px; 
-  padding: 12px 14px; 
-  transition: border-color 0.2s, transform 0.2s; 
-}
-.expansion-item:hover { 
-  border-color: var(--border-2); 
-  transform: translateY(-1px); 
-}
-.expansion-item .lbl { 
-  font-size: 9.5px; 
-  text-transform: uppercase; 
-  color: var(--text-3); 
-  font-weight: 800; 
-  margin-bottom: 5px; 
-  letter-spacing: 1px; 
-}
-.expansion-item .val { 
-  font-size: 13.5px; 
-  font-weight: 600; 
-  color: var(--text); 
-  word-break: break-word; 
-}
-.expansion-notes { 
-  background: var(--card); 
-  border: 1px solid var(--border); 
-  border-left: 3px solid var(--accent); 
-  border-radius: 10px; 
-  padding: 12px 14px; 
-  margin-bottom: 14px; 
-  font-size: 13px; 
-  color: var(--text-2); 
-  line-height: 1.5; 
-}
-.expansion-notes strong { 
-  color: var(--text); 
-  display: block; 
-  margin-bottom: 5px; 
-  font-size: 10px; 
-  text-transform: uppercase; 
-  letter-spacing: 1px; 
-}
-.expansion-actions { 
-  display: flex; 
-  gap: 8px; 
-  flex-wrap: wrap; 
-  padding-top: 4px; 
-}
+.product-unit { font-size: 10.5px; color: var(--text-3); font-weight: 600; letter-spacing: 0.2px; line-height: 1; }
+.price-change { font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.2px; line-height: 1; margin-top: 2px; }
+.price-change.up { color: #ff6b85; background: rgba(255, 84, 112, 0.12); border: 1px solid rgba(255, 84, 112, 0.18); }
+.price-change.down { color: #1ee0a8; background: rgba(16, 217, 160, 0.12); border: 1px solid rgba(16, 217, 160, 0.18); }
+.product-chevron { color: var(--text-3); transition: transform 0.3s ease, color 0.2s; font-size: 11px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(79, 142, 255, 0.06); }
+.product-card:hover .product-chevron { color: var(--accent); background: rgba(79, 142, 255, 0.12); }
+.product-card.expanded .product-chevron { transform: rotate(180deg); color: var(--accent); background: rgba(79, 142, 255, 0.15); }
+.product-expansion { max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1); border-top: 1px solid transparent; }
+.product-card.expanded .product-expansion { max-height: 1200px; border-top-color: var(--border); padding: 18px; background: linear-gradient(180deg, rgba(79, 142, 255, 0.04), transparent); }
+.expansion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.expansion-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; transition: border-color 0.2s, transform 0.2s; }
+.expansion-item:hover { border-color: var(--border-2); transform: translateY(-1px); }
+.expansion-item .lbl { font-size: 9.5px; text-transform: uppercase; color: var(--text-3); font-weight: 800; margin-bottom: 5px; letter-spacing: 1px; }
+.expansion-item .val { font-size: 13.5px; font-weight: 600; color: var(--text); word-break: break-word; }
+.expansion-notes { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.expansion-notes strong { color: var(--text); display: block; margin-bottom: 5px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.expansion-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
 @media (max-width: 480px) {
-  .product-row { 
-    grid-template-columns: 30px 1fr 100px 20px; /* Largura ajustada para mobile */
-    gap: 10px; 
-    padding: 14px 14px 14px 16px; 
-    height: 78px; 
-    min-height: 78px; 
-    max-height: 78px; 
-  }
+  .product-row { grid-template-columns: 30px 1fr 100px 20px; gap: 10px; padding: 14px 14px 14px 16px; height: 78px; min-height: 78px; max-height: 78px; }
   .product-name { font-size: 14px; }
   .product-total { font-size: 14.5px; }
   .product-unit { font-size: 10px; }
@@ -686,7 +468,6 @@ tbody tr:hover { background: var(--card-2); }
       <div class="section-header"><div><div class="section-title">Gráficos e Estatísticas</div><div class="section-sub">Análise profissional</div></div></div>
       <div class="chart-toolbar"><label>Filtrar por:</label><select id="chartListFilter" onchange="App.renderCharts()"><option value="">Lista atual</option></select><select id="chartStatusFilter" onchange="App.renderCharts()"><option value="all">Todos os produtos</option><option value="bought">Apenas comprados</option><option value="pending">Apenas pendentes</option></select></div>
       <div id="chartsEmpty" class="empty-state hidden"><div class="empty-icon"><i class="fas fa-chart-line"></i></div><div class="empty-title">Sem dados suficientes</div><div class="empty-text">Adicione produtos para gerar gráficos.</div></div>
-      
       <div class="cards-grid" id="economyCards">
         <div class="stat-card" style="border-top: 2px solid var(--accent);">
           <div class="stat-head"><span class="stat-label">Valor Anterior</span><span class="stat-icon" style="background:rgba(79,142,255,0.15);color:var(--accent)"><i class="fas fa-history"></i></span></div>
@@ -705,16 +486,13 @@ tbody tr:hover { background: var(--card-2); }
           <div><div class="stat-value text-purple" id="econItemsCount">0</div><div class="stat-sub">Produtos com redução real</div></div>
         </div>
       </div>
-
       <div class="chart-grid" id="chartsGrid">
         <div class="chart-card"><div class="chart-title"><i class="fas fa-circle-half-stroke"></i> Comprados vs Pendentes</div><div class="chart-wrapper"><canvas id="chart1"></canvas></div></div>
         <div class="chart-card"><div class="chart-title"><i class="fas fa-tags"></i> Gastos por Categoria</div><div class="chart-wrapper"><canvas id="chart2"></canvas></div></div>
         <div class="chart-card"><div class="chart-title"><i class="fas fa-store"></i> Gastos por Mercado</div><div class="chart-wrapper"><canvas id="chart3"></canvas></div></div>
         <div class="chart-card"><div class="chart-title"><i class="fas fa-chart-line"></i> Evolução Mensal</div><div class="chart-wrapper"><canvas id="chart4"></canvas></div></div>
-        
         <div class="chart-card"><div class="chart-title"><i class="fas fa-chart-bar text-accent"></i> Economia por Produto</div><div class="chart-wrapper"><canvas id="chartEconomy"></canvas></div></div>
         <div class="chart-card" style="grid-column: 1 / -1;"><div class="chart-title"><i class="fas fa-list-check text-green"></i> Histórico de Economia</div><div id="economyHistoryList" style="max-height: 300px; overflow-y: auto; margin-top:10px;"></div></div>
-
         <div class="chart-card" style="grid-column: 1 / -1;"><div class="chart-title"><i class="fas fa-arrow-trend-up"></i> Evolução de Preço: <span id="productChartName" style="color:var(--accent);">Selecione um produto</span></div><select id="productChartSelect" class="filter-select" style="margin-bottom:12px;width:100%;" onchange="App.renderProductPriceChart(this.value)"><option value="">Selecione um produto...</option></select><div class="chart-wrapper" style="height:200px;"><canvas id="chart5"></canvas></div></div>
       </div>
     </div>
@@ -799,6 +577,13 @@ const App = (() => {
   let state = { products: [], categories: [...DEFAULT_CATEGORIES], markets: [...DEFAULT_MARKETS], lists: [], activeListId: null, history: [], notifications: [], settings: { theme:'dark', notifications:true, budgetAlerts:true, userName:'', userEmail:'', userWhatsapp:'', userAvatar:'U' } };
   let charts = {}; let currentPage = 'dashboard'; let expandedProductId = null; let editingInlineId = null; let currentFilter = 'all'; let notifFilter = 'all'; let currentUser = null;
   let cloudReady = false; let unsubSnapshot = null; let cloudSaveTimer = null; let isApplyingRemote = false;
+  let lastLocalUpdateAt = 0;
+  let lastRemoteUpdatedAt = 0;
+  let pendingCloudWrite = false;
+  let isOnline = navigator.onLine;
+  let initialLoadDone = false;
+  let applyingRemoteLock = false;
+
   function uid() { return Date.now().toString(36) + Math.random().toString(36).substr(2,6); }
   function escapeHtml(s) { return String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
   function toCents(v) { return Math.round((Number(v)||0)*100); }
@@ -813,53 +598,191 @@ const App = (() => {
   function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||'').trim()); }
   function validateWhatsapp(v) { const d = String(v||'').replace(/\D/g,''); return d.length===10||d.length===11; }
 
+  function isRemoteNewer(remoteUpdatedAt) {
+    if (!remoteUpdatedAt) return false;
+    const remoteTs = new Date(remoteUpdatedAt).getTime() || 0;
+    return remoteTs > lastLocalUpdateAt;
+  }
+
+  function isRemoteEmpty(data) {
+    if (!data) return true;
+    const hasLists = Array.isArray(data.lists) && data.lists.length > 0;
+    const hasProducts = Array.isArray(data.products) && data.products.length > 0;
+    return !hasLists && !hasProducts;
+  }
+
   async function saveToCloud() {
-    if (!currentUser || isApplyingRemote) return;
+    if (!currentUser || isApplyingRemote) return false;
     if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
-    return new Promise((resolve) => { cloudSaveTimer = setTimeout(async () => {
-      try { const userRef = window.fbDoc(window.fbDb, 'users', currentUser.uid); await window.fbSetDoc(userRef, { products: state.products, categories: state.categories, markets: state.markets, lists: state.lists, activeListId: state.activeListId, history: state.history, notifications: state.notifications, settings: state.settings, updatedAt: new Date().toISOString() }, { merge: true }); resolve(true); } 
-      catch(e) { console.error('[Cloud] Erro:', e); resolve(false); }
-    }, 500); });
+    return new Promise((resolve) => {
+      cloudSaveTimer = setTimeout(async () => {
+        if (!isOnline) { pendingCloudWrite = true; resolve(false); return; }
+        try {
+          const now = new Date().toISOString();
+          const userRef = window.fbDoc(window.fbDb, 'users', currentUser.uid);
+          await window.fbSetDoc(userRef, {
+            products: state.products,
+            categories: state.categories,
+            markets: state.markets,
+            lists: state.lists,
+            activeListId: state.activeListId,
+            history: state.history,
+            notifications: state.notifications,
+            settings: state.settings,
+            updatedAt: now
+          }, { merge: true });
+          pendingCloudWrite = false;
+          resolve(true);
+        } catch(e) {
+          console.warn('[Cloud] Erro ao salvar (será tentado novamente):', e);
+          pendingCloudWrite = true;
+          resolve(false);
+        }
+      }, 500);
+    });
   }
-  function applyCloudData(data) {
+
+  function applyCloudData(data, source) {
     if (!data) return;
-    isApplyingRemote = true;
-    if (data.products) state.products = data.products;
-    if (data.categories?.length) state.categories = data.categories;
-    if (data.markets?.length) state.markets = data.markets;
-    if (data.lists) state.lists = data.lists;
-    if (!state.lists.find(l => l.id === 'default_list')) state.lists.unshift({ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() });
-    if (data.activeListId) state.activeListId = data.activeListId;
-    else if (state.lists.length && !state.lists.find(l=>l.id===state.activeListId)) state.activeListId = state.lists[0].id;
-    if (data.history) state.history = data.history;
-    if (data.notifications) state.notifications = data.notifications;
-    if (data.settings) {
-      const cloudEmail = data.settings.userEmail;
-      state.settings = { ...state.settings, ...data.settings };
-      if (!data.settings.userName) state.settings.userName = '';
-      if (!cloudEmail && currentUser?.email) state.settings.userEmail = currentUser.email;
+    if (applyingRemoteLock) return;
+    applyingRemoteLock = true;
+
+    try {
+      if (isRemoteEmpty(data) && (state.lists.length > 1 || state.products.length > 0)) {
+        console.warn('[Cloud] Dados remotos vazios/incompletos — mantendo dados locais.', source);
+        applyingRemoteLock = false;
+        return;
+      }
+
+      const remoteUpdatedAt = data.updatedAt || null;
+      if (remoteUpdatedAt && lastLocalUpdateAt > 0) {
+        if (!isRemoteNewer(remoteUpdatedAt) && (pendingCloudWrite || source === 'snapshot')) {
+          console.log('[Cloud] Servidor desatualizado — mantendo dados locais.', source);
+          applyingRemoteLock = false;
+          return;
+        }
+      }
+
+      if (pendingCloudWrite && source === 'snapshot') {
+        console.log('[Cloud] Escrita local pendente — ignorando snapshot remoto.', source);
+        applyingRemoteLock = false;
+        return;
+      }
+
+      isApplyingRemote = true;
+
+      if (data.products) state.products = data.products;
+      if (data.categories?.length) state.categories = data.categories;
+      if (data.markets?.length) state.markets = data.markets;
+      if (data.lists) state.lists = data.lists;
+
+      if (!state.lists.find(l => l.id === 'default_list')) {
+        state.lists.unshift({ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() });
+      }
+
+      const localActive = state.activeListId;
+      if (data.activeListId && state.lists.find(l => l.id === data.activeListId)) {
+        state.activeListId = data.activeListId;
+      } else if (localActive && state.lists.find(l => l.id === localActive)) {
+        state.activeListId = localActive;
+      } else if (state.lists.length) {
+        state.activeListId = state.lists[0].id;
+      }
+
+      if (data.history) state.history = data.history;
+      if (data.notifications) state.notifications = data.notifications;
+      if (data.settings) {
+        const cloudEmail = data.settings.userEmail;
+        state.settings = { ...state.settings, ...data.settings };
+        if (!data.settings.userName) state.settings.userName = '';
+        if (!cloudEmail && currentUser?.email) state.settings.userEmail = currentUser.email;
+      }
+
+      if (remoteUpdatedAt) lastRemoteUpdatedAt = new Date(remoteUpdatedAt).getTime() || 0;
+
+      DataLayer.save(state);
+      applyTheme();
+      renderAll();
+      if (currentPage === 'charts') renderCharts();
+      initialLoadDone = true;
+    } catch(e) {
+      console.error('[Cloud] Erro ao aplicar dados:', e);
+    } finally {
+      isApplyingRemote = false;
+      applyingRemoteLock = false;
     }
-    DataLayer.save(state); applyTheme(); renderAll(); if (currentPage === 'charts') renderCharts(); isApplyingRemote = false;
   }
+
   function startRealtimeSync() {
     if (!currentUser) return;
     stopRealtimeSync();
     const userDocRef = window.fbDoc(window.fbDb, 'users', currentUser.uid);
-    unsubSnapshot = window.fbOnSnapshot(userDocRef, (snapshot) => {
-      if (snapshot.exists()) { applyCloudData(snapshot.data()); cloudReady = true; }
-      else { cloudReady = true; state.lists = [{ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() }]; state.activeListId = 'default_list'; saveState(); }
-    }, (error) => { console.error('[Cloud] Sync error:', error); });
+    unsubSnapshot = window.fbOnSnapshot(userDocRef, { includeMetadataChanges: true }, (snapshot) => {
+      if (snapshot.metadata.hasPendingWrites) {
+        console.log('[Cloud] Snapshot ignorado — escrita local pendente.');
+        return;
+      }
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        if (snapshot.metadata.fromCache && initialLoadDone) {
+          console.log('[Cloud] Snapshot do cache ignorado (dados locais preservados).');
+          return;
+        }
+        applyCloudData(data, 'snapshot');
+        cloudReady = true;
+      } else {
+        if (state.lists.length > 1 || state.products.length > 0) {
+          console.log('[Cloud] Documento remoto inexistente — preservando dados locais e enviando ao servidor.');
+          cloudReady = true;
+          saveToCloud();
+        } else {
+          cloudReady = true;
+          if (!state.lists.find(l => l.id === 'default_list')) {
+            state.lists = [{ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() }];
+            state.activeListId = 'default_list';
+            saveState();
+          }
+        }
+      }
+    }, (error) => {
+      console.error('[Cloud] Sync error:', error);
+    });
   }
+
   function stopRealtimeSync() { if (unsubSnapshot) { try { unsubSnapshot(); } catch(e){} unsubSnapshot = null; } cloudReady = false; }
+
   async function loadFromCloudOnce() {
     if (!currentUser) return;
     try {
       const snap = await window.fbGetDoc(window.fbDoc(window.fbDb, 'users', currentUser.uid));
-      if (snap.exists()) { applyCloudData(snap.data()); cloudReady = true; }
-      else { cloudReady = true; state.lists = [{ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() }]; state.activeListId = 'default_list'; await saveToCloud(); }
-    } catch(e) { console.error('[Cloud] getDoc error:', e); }
+      if (snap.exists()) {
+        applyCloudData(snap.data(), 'getDoc');
+        cloudReady = true;
+      } else {
+        cloudReady = true;
+        if (state.lists.length > 1 || state.products.length > 0) {
+          console.log('[Cloud] Documento não existe mas há dados locais — enviando ao servidor.');
+          await saveToCloud();
+        } else {
+          if (!state.lists.find(l => l.id === 'default_list')) {
+            state.lists = [{ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() }];
+            state.activeListId = 'default_list';
+          }
+          await saveToCloud();
+        }
+      }
+    } catch(e) {
+      console.error('[Cloud] getDoc error (mantendo dados locais):', e);
+    }
   }
-  function saveState() { DataLayer.save(state); if (currentUser && cloudReady) saveToCloud(); }
+
+  function saveState() {
+    lastLocalUpdateAt = Date.now();
+    pendingCloudWrite = true;
+    DataLayer.save(state);
+    if (currentUser && cloudReady) saveToCloud();
+  }
+
   function loadState() {
     const loaded = DataLayer.load(); if (loaded) state = { ...state, ...loaded };
     if (!state.categories?.length) state.categories = [...DEFAULT_CATEGORIES];
@@ -869,7 +792,23 @@ const App = (() => {
     if (!state.settings) state.settings = { theme:'dark', notifications:true, budgetAlerts:true, userName:'', userEmail:'', userWhatsapp:'', userAvatar:'U' };
     if (!state.lists.find(l => l.id === 'default_list')) state.lists.unshift({ id: 'default_list', name: 'Lista Padrão', month: 0, year: 0, isDefault: true, createdAt: new Date().toISOString() });
     if (!state.activeListId && state.lists.length) state.activeListId = state.lists[0].id;
+    if (state._lastSavedAt) lastLocalUpdateAt = new Date(state._lastSavedAt).getTime() || 0;
   }
+
+  function setupNetworkMonitor() {
+    window.addEventListener('online', () => {
+      isOnline = true;
+      console.log('[Net] Online — retomando sincronização.');
+      if (currentUser && cloudReady && pendingCloudWrite) {
+        saveToCloud();
+      }
+    });
+    window.addEventListener('offline', () => {
+      isOnline = false;
+      console.log('[Net] Offline — dados locais preservados.');
+    });
+  }
+
   function getActiveList() { return state.lists.find(l => l.id === state.activeListId); }
   function getActiveProducts() { return state.activeListId ? state.products.filter(p => p.listId === state.activeListId) : []; }
   function getListProducts(id) { return state.products.filter(p => p.listId === id); }
@@ -882,6 +821,7 @@ const App = (() => {
   function logHistory(type, desc, icon) { state.history.unshift({ id:uid(), type, description:desc, icon:icon||'fa-circle-info', time:new Date().toISOString() }); state.history = state.history.slice(0,300); saveState(); }
   function applyTheme() { document.documentElement.setAttribute('data-theme', state.settings.theme); const btn = document.getElementById('themeBtn'); if (btn) btn.innerHTML = state.settings.theme==='dark'?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>'; const sw = document.getElementById('themeSwitch'); if (sw) sw.classList.toggle('on', state.settings.theme==='dark'); const themeColorMeta = document.querySelector('meta[name="theme-color"]'); if (themeColorMeta) themeColorMeta.setAttribute('content', state.settings.theme==='dark'?'#080b14':'#f0f4fb'); }
   function toggleTheme() { state.settings.theme = state.settings.theme==='dark'?'light':'dark'; applyTheme(); saveState(); if (currentPage==='charts') renderCharts(); }
+
   function navigate(page) {
     currentPage = page; expandedProductId = null;
     document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
@@ -1250,7 +1190,26 @@ const App = (() => {
     logHistory('settings', `Perfil atualizado`, 'fa-user'); saveState(); renderProfile(); toast('Perfil salvo','success');
   }
   function toggleSetting(key) { if (key==='notifications') { state.settings.notifications = !state.settings.notifications; document.getElementById('notifSwitch').classList.toggle('on', state.settings.notifications); } else if (key==='budgetAlerts') { state.settings.budgetAlerts = !state.settings.budgetAlerts; document.getElementById('budgetAlertSwitch').classList.toggle('on', state.settings.budgetAlerts); } saveState(); }
-  function logout() { if (!confirm('Sair da conta?')) return; try { stopRealtimeSync(); DataLayer.save(state); if (window.fbSignOut && window.fbAuth) { window.fbSignOut(window.fbAuth).catch(e => console.error('Erro signOut:', e)); } } catch(e) { console.error(e); } currentUser = null; state.settings.userName = ''; state.settings.userWhatsapp = ''; state.settings.userEmail = ''; localStorage.removeItem('mp_logged_in'); document.getElementById('loginScreen').style.display = 'flex'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide'); }
+
+  function logout() {
+    if (!confirm('Sair da conta?')) return;
+    try {
+      if (currentUser && cloudReady && pendingCloudWrite) {
+        try { saveToCloud(); } catch(e){}
+      }
+      stopRealtimeSync();
+      DataLayer.save(state);
+      if (window.fbSignOut && window.fbAuth) {
+        window.fbSignOut(window.fbAuth).catch(e => console.error('Erro signOut:', e));
+      }
+    } catch(e) { console.error(e); }
+    currentUser = null;
+    state.settings.userName = ''; state.settings.userWhatsapp = ''; state.settings.userEmail = '';
+    localStorage.removeItem('mp_logged_in');
+    document.getElementById('loginScreen').style.display = 'flex';
+    const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide');
+  }
+
   function openExportModal() {
     const l = getActiveList();
     openModal(`<div class="modal-header"><div class="modal-title">Exportar / Compartilhar</div><button class="icon-btn" onclick="App.closeModal()"><i class="fas fa-xmark"></i></button></div><div class="modal-body"><p style="font-size:12.5px;color:var(--text-2);margin-bottom:14px;">Lista: <strong>${escapeHtml(getListLabel(l))}</strong></p><div class="export-options">
@@ -1364,6 +1323,7 @@ const App = (() => {
       } 
     }
   }
+
   function initAuthUI() {
     const btnLogin = document.getElementById('btnLogin'); const btnRegister = document.getElementById('btnRegister'); const btnForgotPassword = document.getElementById('btnForgotPassword'); const errEl = document.getElementById('loginError');
     const showErr = (msg) => { errEl.textContent = msg; errEl.style.display = 'block'; setTimeout(()=>errEl.style.display='none', 6000); };
@@ -1376,13 +1336,25 @@ const App = (() => {
         clearInterval(checkInterval);
         window.fbOnAuth(window.fbAuth, async (user) => {
           if (user) {
-            currentUser = user; localStorage.setItem('mp_logged_in', '1'); document.getElementById('loginScreen').style.display = 'none'; const loader = document.getElementById('loader'); if (loader) loader.classList.add('hide');
+            currentUser = user;
+            localStorage.setItem('mp_logged_in', '1');
+            document.getElementById('loginScreen').style.display = 'none';
+            const loader = document.getElementById('loader');
+            if (loader) loader.classList.remove('hide');
             state.settings.userName = ''; state.settings.userWhatsapp = '';
-            loadState(); applyTheme(); renderAll(); await loadFromCloudOnce(); 
+            loadState();
+            applyTheme();
+            renderAll();
+            initialLoadDone = true;
+            if (loader) loader.classList.add('hide');
+            await loadFromCloudOnce();
             if (user.email) { state.settings.userEmail = user.email; renderProfile(); }
-            startRealtimeSync(); renderAll(); updateNotifBadge();
+            startRealtimeSync();
+            renderAll();
+            updateNotifBadge();
           } else {
-            currentUser = null; stopRealtimeSync(); const wasLoggedIn = localStorage.getItem('mp_logged_in');
+            currentUser = null; stopRealtimeSync();
+            const wasLoggedIn = localStorage.getItem('mp_logged_in');
             if (wasLoggedIn) { document.getElementById('loader').classList.add('hide'); } else { document.getElementById('loginScreen').style.display = 'flex'; document.getElementById('loader').classList.add('hide'); }
             btnLogin.disabled = false; btnLogin.textContent = 'Entrar'; btnRegister.disabled = false; btnRegister.textContent = 'Criar nova conta';
           }
@@ -1390,6 +1362,7 @@ const App = (() => {
       }
     }, 100);
   }
+
   function triggerInstall() {
     if (window.deferredPrompt) {
       window.deferredPrompt.prompt();
@@ -1403,13 +1376,15 @@ const App = (() => {
     } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
       alert("Para instalar no iPhone/iPad:\n\n1) Toque no botão Compartilhar (quadrado com seta ↑) na barra do Safari\n2) Role e toque em 'Adicionar à Tela de Início'\n3) Confirme tocando em 'Adicionar'\n\nPronto! O Mercado Pro ficará na sua tela inicial.");
     } else {
-      toast('Instalação não suportada neste navegador', 'warning');
+      alert("Para instalar o Mercado Pro como aplicativo no Android:\n\n1) Toque no menu ⋮ do Chrome (canto superior direito)\n2) Selecione 'Instalar aplicativo' ou 'Adicionar à tela inicial'\n3) Se aparecer 'Instalar aplicativo', escolha essa opção\n4) Confirme tocando em 'Instalar'\n\nImportante: se aparecer apenas 'Adicionar à tela inicial' com ícone do Chrome, significa que o navegador ainda não reconheceu o app como instalável. Nesse caso, recarregue a página e tente novamente — o Manifest e o Service Worker precisam estar ativos.");
     }
   }
+
   function init() { 
     loadState(); 
     applyTheme(); 
     renderAll(); 
+    setupNetworkMonitor(); 
     initAuthUI(); 
     document.querySelectorAll('.nav-item').forEach(item => { item.addEventListener('click', function(e) { const page = this.getAttribute('data-page'); if (page) { e.preventDefault(); navigate(page); } }); }); 
     setInterval(()=>{ if (currentPage==='charts') renderCharts(); }, 60000); 
@@ -1447,67 +1422,28 @@ const App = (() => {
   return { navigate, toggleTheme, toggleSidebar, cardClick, selectActiveList, setActiveList: selectActiveList, setFilter, setNotifFilter, openAddProduct, saveProduct, toggleBought, duplicateProduct, deleteProduct, toggleExpand, startInlineEdit, cancelInlineEdit, saveInlineEdit, openNewList, createList, openEditList, saveListEdit, duplicateList, deleteList, copyDefaultListToMonth, openAddMarket, createMarket, openEditMarket, saveMarketEdit, deleteMarket, openAddCategory, createCategory, openEditCategory, saveCategoryEdit, deleteCategory, openBudgetEdit, saveBudget, renderMyList, renderProducts, renderCharts, renderNotifications, renderDefaultList, renderProductPriceChart, markRead, markAllRead, deleteNotification, clearNotifications, clearHistory, saveProfile, toggleSetting, logout, openExportModal, openExportSingleList, shareWhatsapp, shareEmail, openGmailCompose, copyListText, exportReport, renderAll, renderDashboard, renderLists, renderMarkets, renderCategories, renderBudget, renderHistory, renderProfile, toast, closeModal, openModal, triggerInstall, _init: init, _startRealtimeSync: startRealtimeSync, _stopRealtimeSync: stopRealtimeSync };
 })();
 window.App = App;
-document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()=>{ document.getElementById('loader')?.classList.add('hide'); }, 1500); });
+document.addEventListener('DOMContentLoaded', () => { App._init(); setTimeout(()=>{ document.getElementById('loader')?.classList.add('hide'); }, 3000); });
 </script>
 <script>
-(function() {
-  'use strict';
-  
-  const ICON_PNG = "icone.png";
-  
-  try {
-    const manifest = { 
-      name: "Mercado Pro - Compras Inteligentes", 
-      short_name: "Mercado Pro", 
-      description: "Gerencie suas listas de compras de forma inteligente.", 
-      start_url: location.pathname + location.search, 
-      scope: "./", 
-      display: "standalone", 
-      orientation: "portrait", 
-      background_color: "#080b14", 
-      theme_color: "#080b14", 
-      lang: "pt-BR", 
-      dir: "ltr", 
-      icons: [
-        { src: ICON_PNG, sizes: "192x192", type: "image/png", purpose: "any" },
-        { src: ICON_PNG, sizes: "512x512", type: "image/png", purpose: "any" },
-        { src: ICON_PNG, sizes: "512x512", type: "image/png", purpose: "maskable" }
-      ], 
-      categories: ["shopping", "productivity", "finance"], 
-      shortcuts: [
-        { name: "Minha Lista", short_name: "Lista", description: "Abrir lista ativa", url: location.pathname + "#mylist", icons: [{ src: ICON_PNG, sizes: "192x192", type: "image/png" }] },
-        { name: "Adicionar Produto", short_name: "Adicionar", description: "Adicionar novo produto", url: location.pathname + "#add", icons: [{ src: ICON_PNG, sizes: "192x192", type: "image/png" }] }
-      ] 
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }); 
-    const manifestURL = URL.createObjectURL(manifestBlob); 
-    const link = document.getElementById("pwaManifest"); 
-    if (link) link.setAttribute("href", manifestURL);
-  } catch (e) { console.warn("[PWA] Falha ao gerar manifest:", e); }
-  
-  const swCode = `
-    const CACHE = 'mercado-pro-v8'; const ASSETS = ['./'];
-    self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS).catch(() => {}))); });
-    self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
-    self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; if (e.request.url.includes('googleapis.com') || e.request.url.includes('firebase')) return; e.respondWith(caches.match(e.request).then((cached) => { const network = fetch(e.request).then((res) => { if (res && res.status === 200 && res.type === 'basic') { const clone = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, clone)); } return res; }).catch(() => cached); return cached || network; })); });
-  `;
-  if ("serviceWorker" in navigator) { 
-    try { 
-      const swBlob = new Blob([swCode], { type: "application/javascript" }); 
-      const swURL = URL.createObjectURL(swBlob); 
-      navigator.serviceWorker.register(swURL, { scope: "./" }).then(() => console.log("[PWA] Service Worker registrado ✅")).catch((err) => console.warn("[PWA] SW falhou:", err)); 
-    } catch (e) { console.warn("[PWA] Erro ao criar SW Blob:", e); } 
-  }
-  window.addEventListener("beforeinstallprompt", (e) => { 
-    e.preventDefault(); 
-    window.deferredPrompt = e; 
-    console.log("[PWA] beforeinstallprompt capturado");
+// [CORRIGIDO] Registro do Service Worker Real (Arquivo Externo)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js', { scope: './' })
+      .then(reg => console.log('[PWA] Service Worker real registrado com sucesso ✅'))
+      .catch(err => console.warn('[PWA] Falha ao registrar SW:', err));
   });
-  window.addEventListener("appinstalled", () => { 
-    console.log("[PWA] App instalado!"); 
-    if (window.App && App.toast) App.toast("App instalado com sucesso!", "success"); 
-  });
-})();
+}
+
+window.addEventListener("beforeinstallprompt", (e) => { 
+  e.preventDefault(); 
+  window.deferredPrompt = e; 
+  console.log("[PWA] beforeinstallprompt capturado — app é instalável.");
+});
+
+window.addEventListener("appinstalled", () => { 
+  if (window.App && App.toast) App.toast("App instalado com sucesso!", "success"); 
+  window.deferredPrompt = null;
+});
 </script>
 </body>
 </html>

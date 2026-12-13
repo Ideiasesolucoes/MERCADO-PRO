@@ -1,78 +1,56 @@
-/* Mercado Pro - Service Worker v9 */
-const CACHE_VERSION = 'mercado-pro-v9';
-const PRECACHE = [
+// service-worker.js
+const CACHE_VERSION = 'mercado-pro-v10'; // Versão nova para forçar limpeza
+const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
   './icone.png',
-  './icone.svg'
+  './manifest.webmanifest'
 ];
 
-self.addEventListener('install', (event) => {
+// Instala e salva os arquivos no cache
+self.addEventListener('install', (e) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) =>
-      Promise.all(PRECACHE.map((url) => cache.add(url).catch(() => null)))
-    )
-  );
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-
-  if (
-    url.hostname.includes('googleapis.com') ||
-    url.hostname.includes('firebase') ||
-    url.hostname.includes('gstatic.com') ||
-    url.hostname.includes('jsdelivr.net') ||
-    url.hostname.includes('cloudflare.com') ||
-    url.hostname.includes('cdnjs.cloudflare.com')
-  ) {
-    return; 
-  }
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put(req, clone));
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const clone = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put(req, clone));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
+  e.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) => {
+      return cache.addAll(ASSETS).catch(err => console.warn('Falha ao cachear assets', err));
     })
   );
 });
 
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+// Limpa caches antigos (Essencial para o app não quebrar)
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => {
+      return Promise.all(
+        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+// Estratégia de rede: sempre tenta buscar o mais novo, se falhar usa o cache
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  
+  // Nunca interceptar o Firebase (Ele precisa ir direto na rede)
+  const url = e.request.url;
+  if (url.includes('googleapis.com') || url.includes('firebase') || url.includes('firestore') || url.includes('gstatic.com')) {
+    return;
   }
+  
+  e.respondWith(
+    fetch(e.request)
+    .then((response) => {
+      // Se a resposta for válida, atualiza o cache
+      if (response && response.status === 200 && response.type === 'basic') {
+        const clone = response.clone();
+        caches.open(CACHE_VERSION).then((cache) => cache.put(e.request, clone));
+      }
+      return response;
+    })
+    .catch(() => {
+      // Se a rede falhar (offline), busca no cache
+      return caches.match(e.request);
+    })
+  );
 });
