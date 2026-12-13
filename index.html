@@ -142,7 +142,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .check-box:hover { border-color: var(--accent); transform: scale(1.05); }
 .check-box.checked { background: linear-gradient(135deg, #10d9a0, #06b885); border-color: transparent; color: white; box-shadow: 0 4px 14px rgba(16, 217, 160, 0.4); }
 .product-info { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; }
-.product-name { font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-name { font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; color: var(--text); white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: 2.5em; }
 .product-card.bought .product-name { color: var(--text-2); text-decoration: line-through; text-decoration-color: rgba(139, 149, 176, 0.5); text-decoration-thickness: 1.5px; }
 .product-meta-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; font-size: 11.5px; color: var(--text-2); font-weight: 500; overflow: hidden; }
 .product-meta-row .meta-sep { opacity: 0.4; font-size: 10px; }
@@ -150,7 +150,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .product-total { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); line-height: 1; }
 .product-card.bought .product-total { color: var(--green); }
 .product-unit { font-size: 10.5px; color: var(--text-3); font-weight: 600; letter-spacing: 0.2px; line-height: 1; }
-.price-change { font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.2px; line-height: 1; margin-top: 2px; }
+.price-change { font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.2px; line-height: 1; margin-top: 2px; white-space: nowrap; }
 .price-change.up { color: #ff6b85; background: rgba(255, 84, 112, 0.12); border: 1px solid rgba(255, 84, 112, 0.18); }
 .price-change.down { color: #1ee0a8; background: rgba(16, 217, 160, 0.12); border: 1px solid rgba(16, 217, 160, 0.18); }
 .product-chevron { color: var(--text-3); transition: transform 0.3s ease, color 0.2s; font-size: 11px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(79, 142, 255, 0.06); }
@@ -168,7 +168,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .expansion-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
 @media (max-width: 480px) {
   .product-row { grid-template-columns: 30px 1fr 100px 20px; gap: 10px; padding: 14px 14px 14px 16px; height: 78px; min-height: 78px; max-height: 78px; }
-  .product-name { font-size: 14px; }
+  .product-name { font-size: 13.5px; }
   .product-total { font-size: 14.5px; }
   .product-unit { font-size: 10px; }
   .price-change { font-size: 9px; padding: 1px 4px; }
@@ -866,15 +866,22 @@ const App = (() => {
     const isExp = expandedProductId===p.id; const isEdit = editingInlineId===p.id;
     let priceChangeHtml = '';
     if (p.priceHistory && p.priceHistory.length > 0) {
-      const last = p.priceHistory[p.priceHistory.length - 1]; const diff = p.unitPrice - last.oldPrice;
-      if (diff > 0.001) { const pct = ((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<span class="price-change up"><i class="fas fa-arrow-up"></i> ${pct}%</span>`; } 
-      else if (diff < -0.001) { const pct = Math.abs((diff / last.oldPrice) * 100).toFixed(1); priceChangeHtml = `<span class="price-change down"><i class="fas fa-arrow-down"></i> ${pct}%</span>`; }
+      const last = p.priceHistory[p.priceHistory.length - 1];
+      const qty = Number(p.quantity) || 0;
+      const unitDiff = p.unitPrice - last.oldPrice;
+      if (unitDiff > 0.001) {
+        const totalDiff = unitDiff * qty;
+        priceChangeHtml = `<span class="price-change up"><i class="fas fa-arrow-up"></i> ${formatMoney(totalDiff)}</span>`;
+      } else if (unitDiff < -0.001) {
+        const totalDiff = Math.abs(unitDiff) * qty;
+        priceChangeHtml = `<span class="price-change down"><i class="fas fa-arrow-down"></i> ${formatMoney(totalDiff)}</span>`;
+      }
     }
     return `<div class="product-card ${p.bought?'bought':'pending'} ${isExp?'expanded':''}" data-id="${p.id}">
       <div class="product-row" onclick="App.toggleExpand('${p.id}', event)">
         <div class="check-box ${p.bought?'checked':''}" onclick="event.stopPropagation(); App.toggleBought('${p.id}')"><i class="fas fa-check"></i></div>
         <div class="product-info">
-          <div class="product-name">${escapeHtml(p.name)}</div>
+          <div class="product-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
           <div class="product-meta-row">
             <span>${escapeHtml(cat.name)}</span>
             <span class="meta-sep">·</span>
